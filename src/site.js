@@ -168,21 +168,22 @@ dialogs.forEach((d, i) => {
   if (isPublic(profileUrl)) for (const id of ['#credly-all', '#credly-link']) { $(id).href = profileUrl; $(id).hidden = false; }
   if (!real.length) return;
   $('#cred-t').textContent = 'Verified Credentials & Achievements';
-  const list = $('#badges');
+  const list = $('.creds');
   const line = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
   for (const b of real) {
     const li = document.createElement('li'), a = document.createElement('a');
     li.className = 'cred badge';
     a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
-    if (b.image) { const img = new Image(110, 110); img.src = b.image; img.alt = ''; img.loading = 'lazy'; a.append(img); }
+    if (b.image) { const img = new Image(110, 110); img.src = b.image; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove(); a.append(img); }
     a.append(line('h3', b.title), line('span', b.issuer));
     const dates = [b.issued && `Issued ${b.issued}`, b.expires && `Expires ${b.expires}`].filter(Boolean).join('. ');
     if (dates) a.append(line('span', dates, 'fine'));
     if (b.skills?.length) a.append(line('span', b.skills.join(', '), 'fine'));
-    a.append(line('span', 'Verify on Credly'));
-    li.append(a); list.append(li);
+    a.append(line('span', 'Verify on Credly', 'verify'));
+    li.append(a);
+    const plain = b.replaces && $(`[data-cred="${b.replaces}"]`);
+    if (plain) plain.replaceWith(li); else list.append(li);
   }
-  list.hidden = false;
 })();
 
 /* Motion: one move per moment, all optional */

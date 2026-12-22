@@ -29,7 +29,7 @@ Never edit `js/` by hand: it is generated from `src/`.
 
 ## Credly
 
-`data/credly.js` holds the public profile URL and public badges. Only `credly.com/users/...` and `credly.com/badges/...` addresses are accepted; the private dashboard address is ignored. Until it is filled in, the page lists the CV credentials without claiming they are verified.
+`data/credly.js` holds the public profile URL and public badges. Only `credly.com/users/...` and `credly.com/badges/...` addresses are accepted; the private dashboard address is ignored. It holds the badges that match credentials in the CV. If it is empty, the page lists the CV credentials without claiming they are verified.
 
 ## Structure
 

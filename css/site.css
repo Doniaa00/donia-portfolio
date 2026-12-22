@@ -130,7 +130,7 @@ h1{font-size:clamp(2.7rem,7.1vw,7.6rem);line-height:.98;letter-spacing:-.036em}h
 .course li{padding:9px 0;border-top:1px solid var(--line)}
 
 /* Credentials */
-.creds,.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.badges{margin-bottom:18px}
+.creds{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .cred{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:230px}
 .cred h3{font-size:1.5rem;line-height:1.15;margin-top:auto}.cred p{color:var(--muted);margin-top:8px}
 .year{font:400 1.5rem/1 var(--serif);color:var(--royal-ink)}
@@ -139,7 +139,9 @@ h1{font-size:clamp(2.7rem,7.1vw,7.6rem);line-height:.98;letter-spacing:-.036em}h
 .ibm svg{width:clamp(130px,14vw,190px)}.ibm path{fill:none;stroke:var(--track);stroke-width:7;stroke-linecap:butt}.ibm path.on{stroke:var(--royal)}
 .ibm text{font:400 25px var(--serif);fill:var(--ink)}.ibm text.s{font:500 10px var(--sans);fill:var(--muted)}
 .status{display:inline-block;font-size:14.5px;font-weight:600;padding:5px 11px;border-radius:8px;color:var(--royal-ink);border:1px solid var(--royal)}
-.badge a{text-decoration:none;display:grid;gap:6px}.badge img{width:110px;height:110px;object-fit:contain;margin-bottom:10px}
+.badge{padding:0}.badge a{flex:1;display:flex;flex-direction:column;padding:24px 26px;text-decoration:none;border-radius:inherit}.badge:hover{border-color:var(--royal)}
+.badge img{width:112px;height:112px;object-fit:contain;margin-bottom:22px}.badge h3{font-size:1.3rem;margin:0 0 8px}.badge span{color:var(--muted);font-size:15px;line-height:1.45}
+.badge .verify{margin-top:auto;padding-top:18px;color:var(--royal-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
 
 /* Skills */
 .skills{margin-top:var(--gap);padding-block:clamp(70px,9vw,130px);background:linear-gradient(180deg,var(--cloud),var(--lavender))}
@@ -175,7 +177,7 @@ dialog::backdrop{background:#1a2040a6;backdrop-filter:blur(5px)}
   .menu{display:inline-grid}
   .top nav{position:absolute;inset:100% 0 auto;flex-direction:column;margin:0;padding:8px var(--pad) 20px;background:var(--cloud);border-bottom:1px solid var(--line);display:none;font-size:18px}
   .top nav.open{display:flex}.top:has(.open)::before{opacity:1;background:var(--cloud)}.top nav a{padding:12px 0}.top nav a:hover{background:none}
-  .cols{grid-template-columns:1fr 1fr}.groups{grid-template-columns:repeat(3,1fr)}.creds,.badges{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr 1fr}.groups{grid-template-columns:repeat(3,1fr)}.creds{grid-template-columns:1fr 1fr}
   .about-grid{grid-template-columns:2fr 3fr}.gpa{grid-column:1/3;display:flex;align-items:center;gap:30px}.gpa .view{width:200px}
 }
 @media (max-width:860px){
@@ -192,7 +194,7 @@ dialog::backdrop{background:#1a2040a6;backdrop-filter:blur(5px)}
   .groups{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){
-  body{font-size:16.5px}.cols,.creds,.badges{grid-template-columns:1fr}.ibm{grid-template-columns:1fr}.cred{min-height:170px}
+  body{font-size:16.5px}.cols,.creds{grid-template-columns:1fr}.ibm{grid-template-columns:1fr}.cred{min-height:170px}
   .hero .actions .btn{width:100%}.seg button{padding-inline:11px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}[data-tilt]{transform:none}}
