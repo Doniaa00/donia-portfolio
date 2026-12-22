@@ -36,7 +36,7 @@ section.wrap,.skills{padding-block:var(--gap) 0}
 .meta,.fine{color:var(--muted);font-size:var(--t6);line-height:1.5}
 
 /* Header */
-.top{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:14px var(--pad)}
+.top{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:14px max(var(--pad),calc((100% - 1440px)/2 + var(--pad)))}
 .top::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--cloud) 95%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .25s}
 .top.solid::before{opacity:1}
 .brand{font-family:var(--serif);font-size:1.375rem;letter-spacing:-.015em;text-decoration:none;margin-right:auto;padding:6px 0;white-space:nowrap}
