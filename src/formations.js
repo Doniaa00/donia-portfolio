@@ -1,4 +1,4 @@
-// Every scene is a different arrangement of the same metal bars.
+// Project and skill scenes are arrangements of the same set of bars.
 // Each formation fills two RGBA rows per bar: [x, y, z, height] and [axis x, y, z, light].
 import { CLUSTERS } from './skills.js';
 
@@ -12,44 +12,6 @@ const norm = (v) => {
   const l = Math.hypot(...v) || 1;
   return v.map((x) => x / l);
 };
-
-function sphere(n) {
-  const pts = [];
-  // Rings of latitude, one per mel band; spacing stays even toward the poles.
-  let rings = Math.round(Math.sqrt((n * Math.PI) / 4));
-  let per = [];
-  for (; rings > 4; rings--) {
-    per = [];
-    let sum = 0;
-    for (let i = 0; i < rings; i++) {
-      const lat = ((i + 0.5) / rings - 0.5) * Math.PI;
-      const c = Math.max(4, Math.round(Math.cos(lat) * rings * 2));
-      per.push([lat, c]);
-      sum += c;
-    }
-    if (sum <= n) break;
-  }
-  for (const [lat, c] of per)
-    for (let j = 0; j < c; j++) {
-      const lon = (j / c) * TAU;
-      const d = [Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)];
-      pts.push([...d, 0.012, ...d, 0]);
-    }
-  while (pts.length < n) pts.push([0, 0, 0, 0, 0, 1, 0, 0]);
-  return pts;
-}
-
-function calm(n) {
-  // A low, quiet surface behind the text-heavy sections.
-  const cols = Math.round(Math.sqrt(n * 2.4)), rows = Math.floor(n / cols);
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const c = i % cols, r = Math.floor(i / cols);
-    if (r >= rows) { pts.push([0, -2, 0, 0, 0, 1, 0, 0]); continue; }
-    pts.push([(c / (cols - 1) - 0.5) * 11, -1.95, 1.2 - (r / (rows - 1)) * 5.2, 0.02, 0, 1, 0, 0]);
-  }
-  return pts;
-}
 
 function terrain(n) {
   const cols = Math.round(Math.sqrt(n * 1.95));
@@ -188,10 +150,10 @@ function network(n) {
   return pts.slice(0, n);
 }
 
-export const FORMATIONS = ['sphere', 'calm', 'terrain', 'customers', 'shelves', 'face', 'network'];
+export const FORMATIONS = ['terrain', 'customers', 'shelves', 'face', 'network'];
 
 export function buildFormations(n) {
-  const makers = { sphere, calm, terrain, customers, shelves, face, network };
+  const makers = { terrain, customers, shelves, face, network };
   const width = 128;
   const rows = Math.ceil(n / width);
   const F = FORMATIONS.length;

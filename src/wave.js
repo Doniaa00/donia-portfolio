@@ -8,17 +8,19 @@ export function initWave(canvas, reduced) {
     (x) => 0.16 + 0.66 * Math.abs(Math.sin(x * 0.18)) ** 0.8,
     (x) => (0.14 + 0.72 * Math.abs(Math.sin(x * 0.15 + 0.5 * Math.sin(x * 0.05)))) * (0.72 + 0.28 * hash(x, 3)),
   ];
-  const color = ['#b5deff', '#a390ff', '#b9c0d2'];
+  const color = ['#8bdbe8', '#a5b4fc', '#c3cae3', '#eef1ff'];
   const cur = Array.from({ length: N }, (_, i) => shape[0](i));
-  let clip = 0, raf = 0;
+  let clip = 0, raf = 0, mic = null;
+  const buf = new Uint8Array(2048);
   function draw() {
     g.clearRect(0, 0, canvas.width, canvas.height);
     g.fillStyle = color[clip];
     const step = canvas.width / N, mid = canvas.height / 2;
-    let moving = false;
+    let moving = !!mic;
+    if (mic) mic.getByteTimeDomainData(buf);
     for (let i = 0; i < N; i++) {
-      const target = shape[clip](i);
-      cur[i] += (target - cur[i]) * (reduced ? 1 : 0.14);
+      const target = mic ? Math.min(1, Math.abs(buf[i * 19] - 128) / 40) : shape[clip](i);
+      cur[i] += (target - cur[i]) * (reduced ? 1 : mic ? 0.4 : 0.14);
       if (Math.abs(target - cur[i]) > 0.004) moving = true;
       const h = Math.max(3, cur[i] * canvas.height * 0.94);
       g.fillRect(i * step, mid - h / 2, step * 0.55, h);
@@ -26,5 +28,8 @@ export function initWave(canvas, reduced) {
     raf = moving ? requestAnimationFrame(draw) : 0;
   }
   draw();
-  return { set(i) { clip = i; if (!raf) draw(); } };
+  return {
+    set(i) { clip = i; mic = null; if (!raf) draw(); },
+    live(analyser) { clip = 3; mic = analyser; if (!raf) draw(); },
+  };
 }

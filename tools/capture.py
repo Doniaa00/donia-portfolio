@@ -1,6 +1,6 @@
 """Renders the still images used when WebGL is unavailable, and the social preview.
 Usage: python tools/capture.py   (needs: pip install playwright pillow)"""
-import io, pathlib, subprocess, sys, time
+import base64, io, pathlib, subprocess, sys, time
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -10,27 +10,28 @@ time.sleep(1)
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-        pg = b.new_page(viewport={'width': 1600, 'height': 1000})
-        pg.goto('http://localhost:8124/index.html')
-        pg.wait_for_function('window.__stage', timeout=60000)
-        pg.evaluate('__stage.renderAt(0,3)')
-        pg.add_style_tag(content='main,.top,.foot,#labels{display:none!important}')
-        for name in ['sphere', 'terrain', 'customers', 'shelves', 'face', 'network']:
-            pg.evaluate('n => { __stage.setRoute([n]); __stage.renderAt(0, 2.4); }', name)
-            pg.wait_for_timeout(600)
-            im = Image.open(io.BytesIO(pg.screenshot())).convert('RGB')
-            im = im.crop((0, 60, 800, 940) if name in ('customers', 'face') else (800, 60, 1600, 940))
-            im.save(OUT / f'{name}.webp', quality=80, method=5)
-            print(name, im.getpixel((2, 2)), (OUT / f'{name}.webp').stat().st_size // 1024, 'KB')
-        pg.set_viewport_size({'width': 1200, 'height': 630})
-        pg.wait_for_timeout(300)
-        pg.evaluate('() => { __stage.setRoute(["sphere"]); __stage.renderAt(0, 2.4); }')
-        pg.evaluate('''() => { const d=document.createElement('div');
-          d.style.cssText='position:fixed;left:64px;top:0;height:630px;width:600px;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:26px';
-          d.innerHTML='<h1 style="font-size:66px">Donia Mabrouk</h1><p style="font-size:27px;line-height:1.35">AI Engineer<br>Machine learning, deep learning<br>and AI for cybersecurity</p>';
-          document.body.append(d); }''')
-        pg.wait_for_timeout(600)
-        pg.screenshot(path=str(ROOT / 'assets/social-preview.jpg'), type='jpeg', quality=86)
+        for theme in ('light', 'dark'):
+            pg = b.new_page(viewport={'width': 1440, 'height': 900})
+            pg.add_init_script(f"localStorage.setItem('theme','{theme}')")
+            pg.goto('http://localhost:8124/index.html')
+            pg.wait_for_function('window.__stage', timeout=60000)
+            for k in ['hero', 'accent', 'terrain', 'customers', 'shelves', 'face', 'network']:
+                if k == 'terrain' and theme == 'light': continue  # that section is navy in both themes
+                pg.evaluate('k => __stage.still([k], 1.2)', k)
+                url = pg.evaluate("k => document.querySelector(`[data-view=${k}]`).toDataURL('image/png')", k)
+                im = Image.open(io.BytesIO(base64.b64decode(url.split(',')[1])))
+                f = OUT / f'{k}-{theme}.webp'; im.save(f, quality=78, method=5)
+                print(f.name, im.size, f.stat().st_size // 1024, 'KB')
+            if theme == 'light':
+                pg.set_viewport_size({'width': 1200, 'height': 630})
+                pg.add_style_tag(content='''.top,.hero-text,.avail{display:none!important}.hero{min-height:630px!important;height:630px;padding:0 60px!important;justify-content:center}
+                  h1{font-size:74px!important}h1 span{white-space:normal!important}.hero-view{mask-image:none!important;width:640px!important;right:-40px!important}''')
+                pg.evaluate('''() => { scrollTo(0,0); const h=document.querySelector('h1'); h.innerHTML='Donia Mabrouk';
+                  const q=document.createElement('p'); q.style.cssText='font-size:28px;line-height:1.4;margin-top:22px'; q.innerHTML='AI Engineer<br>Machine learning, deep learning<br>and AI for cybersecurity'; h.after(q); }''')
+                pg.wait_for_timeout(1200)
+                pg.evaluate("__stage.still(['hero'], 1.2)")
+                pg.screenshot(path=str(ROOT / 'assets/social-preview.jpg'), type='jpeg', quality=88)
+            pg.close()
         b.close()
 finally:
     srv.kill()

@@ -8,27 +8,24 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hover = matchMedia('(hover: hover)').matches;
 const params = new URLSearchParams(location.search);
 let stage = null;
 
-/* Smooth scrolling (skipped for reduced motion and touch, where native is better) */
+/* Smooth scrolling (native for touch and reduced motion) */
 let lenis = null;
-if (!reduced && matchMedia('(hover: hover)').matches) {
+if (!reduced && hover) {
   lenis = new Lenis({ lerp: 0.12 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
-const HEADER = 84;
 function goTo(el, focus = true) {
-  // Project scenes read best with the panel centred, so aim for the panel, not the section edge.
-  const panel = innerWidth >= 900 && el.classList.contains('stage') ? $('.panel', el) : null;
-  let offset = -HEADER;
-  if (el.id === 'home') offset = 0;
-  if (panel) offset = -Math.max(HEADER, (innerHeight - panel.offsetHeight) / 2);
-  const target = panel || el;
-  if (lenis) lenis.scrollTo(target, { offset, duration: 1.3, force: true });
-  else scrollTo({ top: target.getBoundingClientRect().top + scrollY + offset, behavior: reduced ? 'auto' : 'smooth' });
+  // Sections carry generous top padding; land on their content instead of the empty space.
+  const pad = parseFloat(getComputedStyle(el.id === 'projects' ? $('.sec-head', el) : el).paddingTop) || 0;
+  const offset = el.id === 'home' ? 0 : el.closest('article') && pad < 60 ? -90 : pad - 110;
+  if (lenis) lenis.scrollTo(el, { offset, duration: 1.2, force: true });
+  else scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset, behavior: reduced ? 'auto' : 'smooth' });
   if (focus) {
     if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
     el.focus({ preventScroll: true });
@@ -40,15 +37,29 @@ document.addEventListener('click', (e) => {
   const el = document.getElementById(a.hash.slice(1));
   if (!el) return;
   e.preventDefault();
-  if (el.closest('[data-kind][hidden]') || el.hidden) setFilter('all');
   closeMenu();
   history.pushState(null, '', a.hash);
   goTo(el);
 });
-addEventListener('popstate', () => { const el = location.hash && $(location.hash); goTo(el || $('#home'), false); });
+addEventListener('popstate', () => goTo((location.hash && document.getElementById(location.hash.slice(1))) || $('#home'), false));
+
+/* Theme: light unless the visitor chose dark */
+const themeBtn = $('#theme');
+function applyTheme(t, save) {
+  const dark = t === 'dark';
+  root.dataset.theme = t;
+  themeBtn.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+  $('use', themeBtn).setAttribute('href', dark ? '#i-sun' : '#i-moon');
+  $('meta[name=theme-color]').content = dark ? '#171c30' : '#f7f8fc';
+  stage?.setDark(dark);
+  if (root.classList.contains('no-3d')) setStills();
+  if (save) try { localStorage.setItem('theme', t); } catch { /* private mode: the choice lasts for this visit */ }
+}
+applyTheme(root.dataset.theme, false);
+themeBtn.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
 
 /* Menu */
-const menu = $('.menu'), nav = $('#nav');
+const menu = $('#menu'), nav = $('#nav');
 function closeMenu() {
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded', 'false');
@@ -60,115 +71,138 @@ menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', 'true');
   $('use', menu).setAttribute('href', '#i-x');
 });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); }
-});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.top')) closeMenu(); });
 
-/* Scroll position drives the 3D scene, the header and the current nav item */
-let triggers = [];
-function currentScenes() {
-  // On narrow screens a scene shows through its window, so it is the section itself that matters.
-  return $$('[data-scene]').filter((el) => !el.hidden);
-}
-function buildRoute() {
-  triggers.forEach((t) => t.kill());
-  const els = currentScenes();
-  const parts = els.map(() => 0);
-  const push = () => stage && stage.setPos(parts.reduce((a, b) => a + b, 0) - 1);
-  parts[0] = 1;
-  triggers = els.slice(1).map((el, i) =>
-    ScrollTrigger.create({
-      trigger: el, start: 'top 88%', end: 'top 28%',
-      onUpdate: (s) => { parts[i + 1] = s.progress; push(); },
-      onRefresh: (s) => { parts[i + 1] = s.progress; push(); },
-    }),
-  );
-  if (stage) stage.setRoute(els.map((el) => el.dataset.scene));
-  push();
-}
-const top = $('.top'), links = $$('#nav a');
-const sections = links.map((a) => $(a.hash));
+const links = $$('#nav a'), sections = links.map((a) => document.getElementById(a.hash.slice(1)));
 function onScroll() {
-  top.classList.toggle('solid', scrollY > 40);
+  $('.top').classList.toggle('solid', scrollY > 30);
   let current = -1;
-  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.45) current = i; });
-  if (scrollY + innerHeight >= root.scrollHeight - 4) current = links.length - 1;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
+  if (scrollY > 100 && scrollY + innerHeight >= root.scrollHeight - 4) current = links.length - 1;
   links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
 }
 addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-/* Project filter */
-function setFilter(kind) {
-  $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === kind)));
-  let shown = 0;
-  $$('.stage[data-kind]').forEach((el) => {
-    el.hidden = kind !== 'all' && !el.dataset.kind.split(' ').includes(kind);
-    if (!el.hidden) shown++;
-  });
-  $('#filter-status').textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
-  buildRoute();
-  ScrollTrigger.refresh();
-  onScroll();
-}
-$$('[data-filter]').forEach((b) => b.addEventListener('click', () => setFilter(b.dataset.filter)));
-
-/* Segmented controls that talk to the 3D scene */
+/* Audio lab */
 const press = (sel, btn) => $$(sel).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
 const VERDICT = [
-  ['17%', 'Authentic: the harmonics drift like a real voice.'],
-  ['84%', 'Synthetic: harmonics and timing are too regular.'],
-  ['50%', 'Uncertain: too close to call, so it abstains.'],
+  ['17%', 'Authentic, low risk. The harmonics drift like a real voice.'],
+  ['84%', 'Synthetic, high risk. Harmonics and timing are too regular.'],
+  ['50%', 'Uncertain. The signal falls inside the abstention band.'],
 ];
+const mark = $('#band-mark'), verdict = $('#verdict'), note = $('#lab-note'), mic = $('#mic');
+const NOTE = note.textContent;
 const wave = initWave($('#wave'), reduced);
 $$('[data-clip]').forEach((b) => b.addEventListener('click', () => {
   const i = +b.dataset.clip;
-  press('[data-clip]', b);
-  $('#band-mark').style.left = VERDICT[i][0];
-  $('#verdict').textContent = VERDICT[i][1];
+  stopMic();
+  press('[data-clip],#mic', b);
+  mark.style.opacity = 1; mark.style.left = VERDICT[i][0];
+  verdict.textContent = VERDICT[i][1]; note.textContent = NOTE;
   wave.set(i);
   stage?.setClip(i);
 }));
-$$('[data-fraud]').forEach((b) => b.addEventListener('click', () => {
-  press('[data-fraud]', b);
-  stage?.setFraud(+b.dataset.fraud);
-}));
-$$('[data-cluster]').forEach((d) => d.addEventListener('toggle', () => {
-  if (d.open) {
-    // Browsers without exclusive <details name> need the others closed by hand.
-    $$('[data-cluster]').forEach((o) => { if (o !== d) o.open = false; });
-    stage?.setFocus(+d.dataset.cluster);
+
+/* Microphone: only after a click, analysed locally, never recorded or sent */
+let session = null;
+function stopMic() {
+  if (!session) return;
+  session.stream.getTracks().forEach((t) => t.stop());
+  session.ctx.close();
+  session = null;
+  stage?.setMic(null);
+}
+mic.addEventListener('click', async () => {
+  if (session) return $('[data-clip="0"]').click();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new AudioContext();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.55;
+    ctx.createMediaStreamSource(stream).connect(analyser);
+    session = { stream, ctx };
+    stage.setMic({ analyser, bins: new Uint8Array(analyser.frequencyBinCount), rate: ctx.sampleRate });
+    wave.live(analyser);
+    press('[data-clip],#mic', mic);
+    mark.style.opacity = 0;
+    verdict.textContent = 'Listening. Speak and watch your voice become a landscape.';
+    note.textContent = 'Live spectrogram only, with no classification. Audio stays in your browser.';
+  } catch {
+    note.textContent = 'The microphone is blocked. Allow it in your browser’s site settings, then try again.';
   }
-  ScrollTrigger.refresh();
-}));
+});
+if (!reduced) ScrollTrigger.create({ trigger: '.lab', start: 'top bottom', end: 'bottom top', onLeave: () => session && $('[data-clip="0"]').click(), onLeaveBack: () => session && $('[data-clip="0"]').click() });
+
+$$('[data-fraud]').forEach((b) => b.addEventListener('click', () => { press('[data-fraud]', b); stage?.setFraud(+b.dataset.fraud); }));
+$$('[data-cluster]').forEach((b) => b.addEventListener('click', () => { press('[data-cluster]', b); stage?.setFocus(+b.dataset.cluster); }));
 
 /* Project details */
-$$('[data-open]').forEach((b) => b.addEventListener('click', () => {
-  const d = document.getElementById(b.dataset.open);
+const dialogs = $$('dialog');
+let opener = null;
+function openDialog(d, dir = 0) {
   d.showModal();
   d.scrollTop = 0;
   lenis?.stop();
-  if (!reduced) gsap.fromTo(d, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: 'power3.out', clearProps: 'all' });
-}));
-$$('dialog').forEach((d) => {
+  if (!reduced) gsap.fromTo(d, dir ? { x: 30 * dir, opacity: 0 } : { y: 26, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.32, ease: 'power3.out', clearProps: 'all' });
+}
+$$('[data-open]').forEach((b) => b.addEventListener('click', () => { opener = b; openDialog(document.getElementById(`d-${b.dataset.open}`)); }));
+dialogs.forEach((d, i) => {
   d.setAttribute('data-lenis-prevent', '');
-  d.addEventListener('close', () => lenis?.start());
-  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  d.addEventListener('close', () => { if (!dialogs.some((x) => x.open)) { lenis?.start(); opener?.focus({ preventScroll: true }); } });
+  d.addEventListener('click', (e) => {
+    const step = e.target.closest('[data-step]');
+    if (step) {
+      const dir = +step.dataset.step, next = dialogs[(i + dir + dialogs.length) % dialogs.length];
+      d.close(); openDialog(next, dir); $(`[data-step="${dir}"]`, next).focus({ preventScroll: true });
+    } else if (e.target === d || e.target.closest('[data-close]')) d.close();
+  });
 });
 
-/* Tilt */
-if (!reduced && matchMedia('(hover: hover) and (min-width: 900px)').matches) {
-  $$('[data-tilt]').forEach((el) => {
+/* Credly: only public pages count. See data/credly.js */
+(function credly() {
+  const { profileUrl = '', badges = [] } = window.CREDLY || {};
+  const isPublic = (u) => /^https:\/\/www\.credly\.com\/(users|badges)\/[\w.-]+/.test(u || '');
+  const real = badges.filter((b) => b.title && b.issuer && isPublic(b.url));
+  if (isPublic(profileUrl)) for (const id of ['#credly-all', '#credly-link']) { $(id).href = profileUrl; $(id).hidden = false; }
+  if (!real.length) return;
+  $('#cred-t').textContent = 'Verified Credentials & Achievements';
+  const list = $('#badges');
+  const line = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  for (const b of real) {
+    const li = document.createElement('li'), a = document.createElement('a');
+    li.className = 'cred badge';
+    a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
+    if (b.image) { const img = new Image(110, 110); img.src = b.image; img.alt = ''; img.loading = 'lazy'; a.append(img); }
+    a.append(line('h3', b.title), line('span', b.issuer));
+    const dates = [b.issued && `Issued ${b.issued}`, b.expires && `Expires ${b.expires}`].filter(Boolean).join('. ');
+    if (dates) a.append(line('span', dates, 'fine'));
+    if (b.skills?.length) a.append(line('span', b.skills.join(', '), 'fine'));
+    a.append(line('span', 'Verify on Credly'));
+    li.append(a); list.append(li);
+  }
+  list.hidden = false;
+})();
+
+/* Motion: one move per moment, all optional */
+if (!reduced) {
+  gsap.from('h1 span', { yPercent: 28, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, clearProps: 'all' });
+  const px = () => Math.max(18, innerWidth * 0.05);
+  const audio = $('.p-audio');
+  const inset = (p) => { audio.style.setProperty('--inset', `${(px() * (1 - p)).toFixed(1)}px`); audio.style.setProperty('--round', `${(36 * (1 - p)).toFixed(1)}px`); };
+  ScrollTrigger.create({ trigger: audio, start: 'top 90%', end: 'top 15%', onUpdate: (s) => inset(s.progress), onRefresh: (s) => inset(s.progress) });
+  const rail = $('.rail');
+  ScrollTrigger.create({ trigger: '.line', start: 'top 60%', end: 'bottom 65%', onUpdate: (s) => rail.style.setProperty('--p', s.progress), onRefresh: (s) => rail.style.setProperty('--p', s.progress) });
+  $$('.bar').forEach((b) => gsap.from($('i', b), { scaleX: 0, transformOrigin: 'left', duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 90%', once: true } }));
+  gsap.from('.creds .cred', { y: 34, rotateX: -10, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'all', scrollTrigger: { trigger: '.creds', start: 'top 82%', once: true } });
+  if (hover) $$('[data-tilt]').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
-      el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 5).toFixed(2)}deg`);
-      el.style.setProperty('--rx', `${((0.5 - (e.clientY - r.top) / r.height) * 4).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 4).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${((0.5 - (e.clientY - r.top) / r.height) * 3.5).toFixed(2)}deg`);
     });
     el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
-  });
-  gsap.from('.tl-track i', {
-    scaleX: 0, duration: 0.9, ease: 'power3.out', stagger: 0.05,
-    scrollTrigger: { trigger: '.timeline', start: 'top 75%', once: true },
   });
 }
 
@@ -204,59 +238,29 @@ form.addEventListener('input', (e) => {
   document.getElementById(e.target.getAttribute('aria-describedby')).textContent = '';
 });
 
-/* Microphone: only after a click, never recorded, never sent */
-const mic = $('#mic'), note = $('#mic-note');
-const NOTE = note.textContent;
-let session = null;
-function stopMic() {
-  if (!session) return;
-  session.stream.getTracks().forEach((t) => t.stop());
-  session.ctx.close();
-  session = null;
-  stage?.setMic(null);
-  mic.setAttribute('aria-pressed', 'false');
-  $('span', mic).textContent = 'Speak to the sphere';
-  $('use', mic).setAttribute('href', '#i-mic');
-  note.textContent = NOTE;
+/* 3D, loaded after the page is readable. Still images take over without WebGL. */
+function setStills() {
+  const theme = root.dataset.theme;
+  $$('.view').forEach((v) => {
+    const name = v.dataset.view === 'terrain' ? 'terrain-dark' : `${v.dataset.view}-${theme}`;
+    v.style.setProperty('--still', `url("${new URL(`assets/stills/${name}.webp`, document.baseURI)}")`);
+  });
 }
-mic.addEventListener('click', async () => {
-  if (session) return stopMic();
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const ctx = new AudioContext();
-    const analyser = ctx.createAnalyser();
-    analyser.fftSize = 2048;
-    analyser.smoothingTimeConstant = 0.55;
-    ctx.createMediaStreamSource(stream).connect(analyser);
-    session = { stream, ctx };
-    stage.setMic({ analyser, bins: new Uint8Array(analyser.frequencyBinCount), rate: ctx.sampleRate });
-    mic.setAttribute('aria-pressed', 'true');
-    $('span', mic).textContent = 'Stop listening';
-    $('use', mic).setAttribute('href', '#i-mic-off');
-    note.textContent = 'Listening. Say something and watch your voice travel around the sphere.';
-  } catch {
-    note.textContent = 'The microphone is blocked. Allow it in your browser’s site settings, then try again.';
-  }
-});
-ScrollTrigger.create({ trigger: '#home', start: 'top top', end: 'bottom 30%', onLeave: stopMic });
-
-/* 3D stage, loaded after the page is readable. Still images take over without WebGL. */
-const STILLS = ['sphere', 'terrain', 'customers', 'shelves', 'face', 'network'];
 function fallback() {
   stopMic();
   stage = null;
   root.classList.add('no-3d');
-  $('.listen').hidden = true;
-  $$('[data-scene]').forEach((el) => {
-    if (!STILLS.includes(el.dataset.scene)) return;
-    el.dataset.still = '';
-    // Absolute, because a url() held in a custom property would resolve against the stylesheet.
-    el.style.setProperty('--still', `url("${new URL(`assets/stills/${el.dataset.scene}.webp`, document.baseURI)}")`);
-  });
+  mic.hidden = true;
+  $('#labels').hidden = true;
+  setStills();
 }
 function hasWebGL() {
   if (params.has('no3d')) return false;
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !!gl;
+  } catch { return false; }
 }
 function load3D() {
   if (!hasWebGL()) return fallback();
@@ -265,21 +269,12 @@ function load3D() {
   s.onerror = fallback;
   s.onload = () => {
     try {
-      const canvas = $('#stage');
-      stage = window.DoniaScenes.start(canvas, { reduced, labels: $('#labels'), onLost: fallback });
-      canvas.classList.add('on');
-      const open = $('[data-cluster][open]');
-      if (open) stage.setFocus(+open.dataset.cluster);
-      if (navigator.mediaDevices?.getUserMedia && !reduced) $('.listen').hidden = false;
-      buildRoute();
-      ScrollTrigger.refresh();
+      stage = window.DoniaScenes.start($$('.view'), { reduced, dark: root.dataset.theme === 'dark', labels: $('#labels'), onLost: fallback });
+      if (navigator.mediaDevices?.getUserMedia && !reduced) mic.hidden = false;
       window.__stage = stage;
-    } catch (err) { console.warn('3D scene unavailable, showing stills.', err); fallback(); }
+    } catch (err) { console.warn('3D unavailable, showing still images.', err); fallback(); }
   };
   document.head.append(s);
 }
-
-buildRoute();
-onScroll();
-load3D();
+if (document.readyState === 'complete') load3D(); else addEventListener('load', load3D);
 document.fonts?.ready.then(() => ScrollTrigger.refresh());

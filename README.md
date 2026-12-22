@@ -2,13 +2,11 @@
 
 ![Portfolio preview](assets/social-preview.jpg)
 
-A 3D portfolio in which one set of 12,000 metal bars re-forms into each project's subject: a sphere wrapped in a voice spectrogram, a spectrogram landscape, a customer field with its rare fraud cases lit, a pharmacy stock wall, a face relief and a skill network.
-
-All professional content comes from `assets/cv.pdf`.
+A light-first 3D portfolio with a navy dark theme. The design direction is "Soft AI Elegance". All professional content comes from `assets/cv.pdf`.
 
 ## Run it
 
-The built files are committed, so there is nothing to install. Open `index.html`, or serve the folder (needed for the microphone in some browsers):
+The built files are committed, so there is nothing to install. Double-click `index.html`, or serve the folder (some browsers need this for the microphone):
 
 ```bash
 python -m http.server 8000
@@ -21,38 +19,46 @@ Then open http://localhost:8000.
 | To change | Edit | Then |
 | --- | --- | --- |
 | Text, links, projects | `index.html` | reload |
-| Colours, type, layout | `css/site.css` | reload |
-| Your CV | replace `assets/cv.pdf`, then update the text in `index.html` | reload |
-| Behaviour or 3D scenes | `src/` | `npm install` once, then `npm run build` |
-| Skill labels in the 3D network | `src/skills.js` | `npm run build` |
+| Colours, type, layout | `css/site.css` (tokens at the top) | reload |
+| Credly profile and badges | `data/credly.js` | reload |
+| CV | replace `assets/cv.pdf` and update the text in `index.html` | reload |
+| Behaviour or 3D | `src/` | `npm install` once, then `npm run build` |
+| Labels in the 3D skill network | `src/skills.js` | `npm run build` |
 
 Never edit `js/` by hand: it is generated from `src/`.
+
+## Credly
+
+`data/credly.js` holds the public profile URL and public badges. Only `credly.com/users/...` and `credly.com/badges/...` addresses are accepted; the private dashboard address is ignored. Until it is filled in, the page lists the CV credentials without claiming they are verified.
 
 ## Structure
 
 ```text
 index.html            All content, readable without JavaScript
-css/site.css          Design tokens and layout
-src/site.js           Navigation, filter, dialogs, contact form, microphone
-src/scenes.js         3D stage: shaders, lighting, scene poses, adaptive quality
-src/formations.js     Where each bar goes in each scene
+css/site.css          Theme tokens and layout
+data/credly.js        Public Credly data
+src/site.js           Navigation, theme, audio lab, dialogs, Credly, form, scroll motion
+src/scenes.js         3D renderer shared by every view, adaptive quality
+src/lattice.js        Hero object
+src/formations.js     Bar layouts for projects and skills
+src/lighting.js       Light and dark studio lighting
 src/spectrogram.js    Generated speech-like signal
 src/wave.js           2D waveform
 src/skills.js         Skill groups from the CV
 js/                   Built bundles
-assets/               CV, portrait, font, still images
-tools/capture.py      Re-renders the still images and social preview
+assets/               CV, portrait, fonts, still images
+tools/                Screenshot and still-image scripts
 donia.html            Redirect kept for old links
 ```
 
-Libraries: Three.js, GSAP ScrollTrigger, Lenis, Lucide icons, Mona Sans (SIL Open Font License).
+Libraries: Three.js, GSAP ScrollTrigger, Lenis, Lucide icons. Fonts: Newsreader and Schibsted Grotesk (SIL Open Font License).
 
 ## How it degrades
 
-- No WebGL: pre-rendered stills replace the scenes. Preview with `index.html?no3d`.
+- No WebGL: still images replace the 3D views. Preview with `index.html?no3d`.
 - Reduced motion: no smooth scroll, tilt or continuous animation.
-- Slow devices: resolution drops first, then the scene only redraws when something changes.
-- Phones: 5,200 bars instead of 12,000.
+- Slow devices: resolution drops first, then views redraw only when something changes.
+- Off-screen 3D views are not drawn. Phones use 5,200 bars instead of 12,000.
 
 The microphone starts only after a click. Audio is analysed in the browser and is never recorded or sent.
 
