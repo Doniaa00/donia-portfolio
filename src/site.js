@@ -174,7 +174,7 @@ dialogs.forEach((d, i) => {
     const li = document.createElement('li'), a = document.createElement('a');
     li.className = 'cred badge';
     a.href = b.url; a.target = '_blank'; a.rel = 'noopener';
-    if (b.image) { const img = new Image(110, 110); img.src = b.image; img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove(); a.append(img); }
+    if (b.image) { const img = new Image(110, 110); img.src = b.image; img.alt = ''; img.loading = 'lazy'; img.onerror = () => { img.style.visibility = 'hidden'; }; a.append(img); }
     a.append(line('h3', b.title), line('span', b.issuer));
     const dates = [b.issued && `Issued ${b.issued}`, b.expires && `Expires ${b.expires}`].filter(Boolean).join('. ');
     if (dates) a.append(line('span', dates, 'fine'));
