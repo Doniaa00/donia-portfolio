@@ -10,6 +10,7 @@ const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hover = matchMedia('(hover: hover)').matches;
 const params = new URLSearchParams(location.search);
+const VERSION = new URL(document.currentScript.src).search; // same cache key as this file
 let stage = null;
 
 /* Smooth scrolling (native for touch and reduced motion) */
@@ -262,7 +263,7 @@ function hasWebGL() {
 function load3D() {
   if (!hasWebGL()) return fallback();
   const s = document.createElement('script');
-  s.src = 'js/scenes.js';
+  s.src = `js/scenes.js${VERSION}`;
   s.onerror = fallback;
   s.onload = () => {
     try {

@@ -19,12 +19,14 @@ Then open http://localhost:8000.
 | To change | Edit | Then |
 | --- | --- | --- |
 | Text, links, projects | `index.html` | reload |
-| Colours, type, layout | `css/site.css` (tokens at the top) | reload |
-| Credly profile and badges | `data/credly.js` | reload |
+| Colours, type, layout | `css/site.css` (tokens at the top) | `npm run stamp`, reload |
+| Credly profile and badges | `data/credly.js` | `npm run stamp`, reload |
 | CV | replace `assets/cv.pdf` and update the text in `index.html` | reload |
 | Behaviour or 3D | `src/` | `npm install` once, then `npm run build` |
 | Number of nodes in the 3D skill strip | `src/skills.js` | `npm run build` |
 | Figures behind the 3D charts | `src/project-data.js` | `npm run build` |
+
+`npm run stamp` gives the files a new address, so visitors never see a new page with an old stylesheet. `npm run build` does it too.
 
 Never edit `js/` by hand: it is generated from `src/`.
 

@@ -1,12 +1,14 @@
 {
   "name": "donia-portfolio",
-  "version": "2.0.0",
+  "version": "3.1.0",
   "private": true,
   "description": "Portfolio of Donia Mabrouk, AI Engineer",
   "scripts": {
-    "build": "esbuild src/site.js src/scenes.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outdir=js",
-    "watch": "npm run build -- --watch",
-    "start": "npx --yes http-server -p 8000 -c-1 ."
+    "build": "npm run bundle && npm run stamp",
+    "watch": "npm run bundle -- --watch",
+    "start": "npx --yes http-server -p 8000 -c-1 .",
+    "stamp": "node tools/stamp.mjs",
+    "bundle": "esbuild src/site.js src/scenes.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outdir=js"
   },
   "devDependencies": {
     "@fontsource-variable/newsreader": "^5.3.1",
