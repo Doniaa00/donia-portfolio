@@ -147,7 +147,7 @@
     </div>
     <div class="cols">
       <div><h4>Right paper in the top five</h4><div class="bar tight"><span>Keyword search</span><i style="--v:83%"></i><b>83%</b></div><div class="bar tight"><span>Dense search</span><i style="--v:92%"></i><b>92%</b></div><div class="bar tight"><span>Both, fused</span><i style="--v:79%"></i><b>79%</b></div><div class="bar tight on"><span>Fused, reranked</span><i style="--v:96%"></i><b>96%</b></div></div>
-      <div><h4>Checked answers</h4><p>A guard rejects citations to papers that were not retrieved. Citations are accurate in 87.5% of answers, and the language model runs locally.</p></div>
+      <div><h4>Checked answers</h4><p>21 of 24 answers cited only papers that were retrieved. A guard now repairs or removes the citations that do not match. The language model runs locally.</p></div>
       <div><h4>Still open</h4><p>The evaluation set has 30 questions, 24 of them answerable. It is large enough to compare designs, too small for fine differences.</p></div>
     </div>
   </div></article>
@@ -265,8 +265,8 @@
 <h2 id="d-rag-t">RAG assistant for ML research papers</h2><p class="meta">2026, in progress</p>
 <h3>What it does</h3><p>Answers questions from 51 research papers on fraud detection, anomaly detection and class imbalance, and cites the paper behind each claim.</p>
 <h3>Retrieval</h3><p>Papers are parsed with GROBID and split by section into 1,834 chunks. BM25 and BGE-M3 dense search run side by side, their rankings are fused, and a cross-encoder reranks the result.</p>
-<h3>Generation</h3><p>Qwen2.5 3B runs locally through Ollama. A citation guard checks that every cited paper was in the retrieved evidence.</p>
-<h3>Evaluation</h3><p>30 hand-written questions, including six that the papers cannot answer. The right paper is in the top five for 96% of the 24 answerable questions. Citations are accurate in 87.5% of answers, and refusals are correct in at least 93%.</p>
+<h3>Generation</h3><p>Qwen2.5 3B runs locally through Ollama. A citation guard checks every citation against the retrieved evidence, repairs it when the section title matches, and removes it otherwise.</p>
+<h3>Evaluation</h3><p>30 hand-written questions, including six that the papers cannot answer. The right paper is in the top five for 96% of the 24 answerable questions. Before the guard was added, 21 of 24 answers cited only retrieved papers. All six unanswerable questions were declined.</p>
 <h3>Known limits</h3><p>The evaluation set is small, and the guard confirms that a cited paper was retrieved, not that it supports the exact sentence.</p>
 <div class="dialog-foot"><a class="btn quiet" href="https://github.com/Doniaa00/rag-paper-assistant" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
 </div></dialog>
