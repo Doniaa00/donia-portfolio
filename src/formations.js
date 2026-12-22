@@ -1,64 +1,64 @@
-// Project and skill scenes are arrangements of the same set of bars.
-// Each formation fills two RGBA rows per bar: [x, y, z, height] and [axis x, y, z, light].
+// Bar layouts for the project and skill scenes. Every layout is built square to the page: x runs
+// along the text grid, so the edges of a scene meet the edges of its frame and labels line up.
+// Each bar fills two RGBA texels: [x, y, z, height] and [axis x, y, z, tag].
 import { CLUSTERS } from './skills.js';
+import { PAPER_CHUNKS, METERS } from './project-data.js';
 
 const TAU = Math.PI * 2;
-let seed = 1;
-const rand = () => {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-};
-const norm = (v) => {
-  const l = Math.hypot(...v) || 1;
-  return v.map((x) => x / l);
-};
+export const WIDTH = 3.2; // world width of every full-frame scene
+
+let seed = 7;
+const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const norm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+const EMPTY = [0, 0, 0, 0, 0, 1, 0, 0];
+const pad = (pts, n) => { while (pts.length < n) pts.push(EMPTY); return pts.slice(0, n); };
 
 function terrain(n) {
-  const cols = Math.round(Math.sqrt(n * 1.95));
-  const rows = Math.floor(n / cols);
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const c = i % cols, r = Math.floor(i / cols);
-    if (r >= rows) { pts.push([0, 0, 0, 0, 0, 1, 0, 0]); continue; }
-    pts.push([(c / (cols - 1) - 0.5) * 3.2, 0, (0.5 - r / (rows - 1)) * 1.8, 0.01, 0, 1, 0, 0]);
-  }
-  return pts;
+  const cols = Math.round(Math.sqrt(n * 1.95)), rows = Math.floor(n / cols), pts = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
+    pts.push([((c + 0.5) / cols - 0.5) * WIDTH, 0, (0.5 - (r + 0.5) / rows) * 1.7, 0.01, 0, 1, 0, 0]);
+  return pad(pts, n);
 }
 
-function customers(n) {
-  // 6% lit: the minority share implied by the CV's 94% naive baseline.
-  const pts = [];
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < n; i++) {
-    const r = 1.62 * Math.sqrt((i + 0.5) / n);
-    const a = i * golden;
-    const fraud = rand() < 0.06;
-    const h = fraud ? 0.12 + 0.3 * rand() : 0.015 + 0.075 * rand() ** 2;
-    pts.push([r * Math.cos(a), 0, r * Math.sin(a), h, 0, 1, 0, fraud ? 1 : 0]);
+// Two blocks sized by number of clients, each lit at its real fraud rate.
+export const METER_GAP = 0.07;
+function meters(n) {
+  const depth = 1.5, total = METERS[0].clients + METERS[1].clients, usable = WIDTH - METER_GAP;
+  const s = Math.sqrt((usable * depth) / n) * 1.012;
+  const rows = Math.floor(depth / s), pts = [];
+  let x0 = -WIDTH / 2;
+  for (const m of METERS) {
+    const w = (usable * m.clients) / total, cols = Math.round(w / s);
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+      const hit = rand() < m.rate;
+      pts.push([x0 + ((c + 0.5) / cols) * w, 0, ((r + 0.5) / rows - 0.5) * depth, hit ? 0.26 + 0.08 * rand() : 0.03, 0, 1, 0, hit ? 1 : 0]);
+    }
+    x0 += w + METER_GAP;
   }
-  return pts;
+  return pad(pts, n);
+}
+
+// One tower per paper, one tile per chunk, three tiles to a layer.
+function papers(n) {
+  const pts = [], step = WIDTH / PAPER_CHUNKS.length;
+  PAPER_CHUNKS.forEach((count, p) => {
+    for (let i = 0; i < count; i++)
+      pts.push([(p + 0.5) * step - WIDTH / 2, Math.floor(i / 3) * 0.036, (1 - (i % 3)) * step * 0.98, 0.031, 0, 1, 0, p + 1]);
+  });
+  return pad(pts, n);
 }
 
 function shelves(n) {
-  // A curved wall of stock: gaps mark shelves, lit packs stand for expiry risk.
-  const rows = Math.round(Math.sqrt(n / 1.75));
-  const cols = Math.floor(n / rows);
-  const pts = [];
-  const per = Math.max(4, Math.round(rows / 6));
-  for (let i = 0; i < n; i++) {
-    const r = Math.floor(i / cols), c = i % cols;
-    if (r >= rows) { pts.push([0, 0, 0, 0, 0, 0, 1, 0]); continue; }
-    const a = (c / (cols - 1) - 0.5) * 1.9;
-    const y = ((r + Math.floor(r / per) * 1.9) / (rows + 5 * 1.9) - 0.5) * 2.15;
-    const ax = [-Math.sin(a), 0, Math.cos(a)];
-    const x = Math.sin(a) * 1.75, z = 1.1 - Math.cos(a) * 1.75;
-    const demand = 0.5 + 0.5 * Math.sin(c * 0.16 + Math.floor(r / per) * 1.7);
-    const level = (r % per) / per;
-    const present = level < 0.25 + 0.75 * demand;
-    const risk = present && rand() < 0.035;
-    pts.push([x, y, z, present ? (risk ? 0.3 : 0.05 + 0.05 * rand()) : 0.004, ...ax, risk ? 1 : 0]);
+  const levels = 6, cols = Math.round(Math.sqrt(n * 1.55)), rows = Math.floor(n / cols), per = Math.floor(rows / levels), pts = [];
+  const H = 1.9, gap = 0.075, step = (H - gap * (levels - 1)) / (levels * per);
+  for (let l = 0; l < levels; l++) for (let r = 0; r < per; r++) for (let c = 0; c < cols; c++) {
+    const u = (c + 0.5) / cols;
+    const stock = 0.42 + 0.3 * Math.sin(u * 7 + l * 2.1) + 0.2 * Math.sin(u * 15 + l * 4.4);
+    if ((r + 0.5) / per > stock + 0.12) continue;
+    const risk = rand() < 0.04;
+    pts.push([(u - 0.5) * WIDTH, l * (per * step + gap) + (r + 0.5) * step - H / 2, 0, risk ? 0.24 : 0.07, 0, 0, 1, risk ? 1 : 0]);
   }
-  return pts;
+  return pad(pts, n);
 }
 
 function face(n) {
@@ -83,8 +83,7 @@ function face(n) {
     z += 0.09 * g(x, y, 0, -0.84, 0.2, 0.13);
     return z;
   };
-  const pts = [];
-  const step = Math.sqrt((Math.PI * 0.8 * 1.18) / n) * 1.02;
+  const pts = [], step = Math.sqrt((Math.PI * 0.8 * 1.18) / n) * 1.02;
   for (let y = -1.18; y <= 1.18 && pts.length < n; y += step)
     for (let x = -0.9; x <= 0.9 && pts.length < n; x += step) {
       const z = depth(x, y);
@@ -94,36 +93,12 @@ function face(n) {
       const dy = ((depth(x, y + k) ?? z) - (depth(x, y - k) ?? z)) / (2 * k);
       pts.push([x, y, z - 0.35, 0.03, ...norm([-dx, -dy, 1]), 0]);
     }
-  while (pts.length < n) pts.push([0, 0, -0.4, 0, 0, 0, 1, 0]);
-  return pts;
+  return pad(pts, n);
 }
 
-export const nodes = []; // { cluster, name, p:[x,y,z], side }
-export const hubs = [];
-
-function network(n) {
-  nodes.length = 0; hubs.length = 0;
-  const K = CLUSTERS.length;
-  CLUSTERS.forEach((cl, k) => {
-    const az = (k / K) * TAU, el = k % 2 ? -0.32 : 0.3;
-    const d = [Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)];
-    const right = [Math.cos(az), 0, -Math.sin(az)];
-    const up = [-Math.sin(el) * Math.sin(az), Math.cos(el), -Math.sin(el) * Math.cos(az)];
-    const h = d.map((v) => v * 1.25);
-    hubs.push({ p: h, az, el });
-    const m = cl.tech.length;
-    cl.tech.forEach((name, i) => {
-      const a = ((i + 0.5) / m) * TAU;
-      const r = 0.62 + (i % 2 ? 0.13 : -0.1);
-      const x = Math.sin(a) * r * 1.02, y = Math.cos(a) * r * 0.98;
-      const lift = 0.1 * (i % 3);
-      nodes.push({
-        cluster: k, name, side: x >= 0 ? 1 : -1,
-        p: h.map((v, j) => v + right[j] * x + up[j] * y + d[j] * lift),
-      });
-    });
-  });
-  const pts = [];
+// Five clusters on one line, each centred over its own column of text. One node per skill.
+function skills(n) {
+  const K = CLUSTERS.length, s = n / 12000, pts = [], col = WIDTH / K;
   const ball = (c, r, count, id, len) => {
     for (let i = 0; i < count; i++) {
       const y = 1 - (2 * (i + 0.5)) / count, q = Math.sqrt(1 - y * y), a = i * 2.39996;
@@ -132,40 +107,33 @@ function network(n) {
     }
   };
   const line = (a, b, count, id) => {
-    const ax = norm(b.map((v, j) => v - a[j]));
-    const L = Math.hypot(...b.map((v, j) => v - a[j]));
-    for (let i = 0; i < count; i++) {
-      const t = (i + 0.15) / count;
-      pts.push([...a.map((v, j) => v + (b[j] - v) * t), (L / count) * 0.6, ...ax, id]);
-    }
+    const v = b.map((q, j) => q - a[j]), L = Math.hypot(...v), ax = norm(v);
+    for (let i = 0; i < count; i++) pts.push([...a.map((q, j) => q + v[j] * ((i + 0.2) / count)), (L / count) * 0.6, ...ax, id]);
   };
-  const s = n / 12000;
-  hubs.forEach((h, k) => ball(h.p, 0.12, Math.round(420 * s), (k + 1) / 10, 0.03));
-  nodes.forEach((o) => {
-    ball(o.p, 0.03, Math.round(70 * s), (o.cluster + 1) / 10, 0.012);
-    line(hubs[o.cluster].p, o.p, Math.round(34 * s), (o.cluster + 1) / 10);
+  CLUSTERS.forEach((cl, k) => {
+    const hub = [(k + 0.5) * col - WIDTH / 2, 0, 0];
+    ball(hub, 0.05, Math.round(420 * s), k + 1, 0.012);
+    cl.tech.forEach((_, i) => {
+      const a = (i / cl.tech.length) * TAU, p = [hub[0] + Math.cos(a) * 0.2, (i % 2 ? 0.075 : -0.075), Math.sin(a) * 0.2];
+      ball(p, 0.014, Math.round(80 * s), k + 1, 0.007);
+      line(hub, p, Math.round(26 * s), k + 1);
+    });
+    if (k) line([hub[0] - col + 0.24, 0, 0], [hub[0] - 0.24, 0, 0], 22, 0);
   });
-  for (let i = 0; i < K; i++) for (let j = i + 1; j < K; j++) line(hubs[i].p, hubs[j].p, Math.round(110 * s), 0);
-  while (pts.length < n) pts.push([0, 0, 0, 0, 0, 1, 0, 0]);
-  return pts.slice(0, n);
+  return pad(pts, n);
 }
 
-export const FORMATIONS = ['terrain', 'customers', 'shelves', 'face', 'network'];
+const MAKERS = { terrain, meters, papers, shelves, face, skills };
+export const FORMATIONS = Object.keys(MAKERS);
 
 export function buildFormations(n) {
-  const makers = { terrain, customers, shelves, face, network };
-  const width = 128;
-  const rows = Math.ceil(n / width);
-  const F = FORMATIONS.length;
-  const pos = new Float32Array(width * rows * F * 4);
-  const axis = new Float32Array(width * rows * F * 4);
+  const width = 128, rows = Math.ceil(n / width), F = FORMATIONS.length;
+  const pos = new Float32Array(width * rows * F * 4), axis = new Float32Array(width * rows * F * 4);
   FORMATIONS.forEach((name, f) => {
-    const pts = makers[name](n);
-    for (let i = 0; i < n; i++) {
+    MAKERS[name](n).forEach((p, i) => {
       const o = (f * rows * width + i) * 4;
-      pos.set(pts[i].slice(0, 4), o);
-      axis.set(pts[i].slice(4), o);
-    }
+      pos.set(p.slice(0, 4), o); axis.set(p.slice(4), o);
+    });
   });
   return { pos, axis, width, rows };
 }

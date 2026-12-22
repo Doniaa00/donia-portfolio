@@ -75,7 +75,7 @@ export function buildLattice(U, { small }) {
   const size = verts.map((_, i) => (hash(i) > 0.86 ? 0.085 : 0.026 + 0.024 * hash(i + 40)));
   const near = verts.map((_, i) => E.map((e, j) => (e.includes(i) ? j : -1)).filter((j) => j >= 0));
 
-  const DUST = small ? 14 : 34, SIGNALS = small ? 8 : 16;
+  const SIGNALS = small ? 8 : 16;
   const mat = new ShaderMaterial({ uniforms: U, vertexShader: SOLID_VERT, fragmentShader: SOLID_FRAG });
   const make = (geo, n) => {
     const m = new InstancedMesh(geo, mat, n);
@@ -84,16 +84,12 @@ export function buildLattice(U, { small }) {
     group.add(m);
     return m;
   };
-  const balls = make(new SphereGeometry(1, small ? 14 : 22, small ? 10 : 16), verts.length + SIGNALS + DUST);
+  const balls = make(new SphereGeometry(1, small ? 14 : 22, small ? 10 : 16), verts.length + SIGNALS);
   const rods = make(new CylinderGeometry(1, 1, 1, 8, 1, true), E.length);
 
   const glow = new Float32Array(verts.length);
   const pos = verts.map((v) => v.clone());
   const sig = Array.from({ length: SIGNALS }, (_, i) => ({ e: Math.floor(hash(i + 7) * E.length), t: hash(i + 90), dir: 1, s: 0.35 + 0.35 * hash(i + 31) }));
-  const dust = Array.from({ length: DUST }, (_, i) => {
-    const a = hash(i + 200) * 6.283, y = hash(i + 260) * 2 - 1, r = 1.75 + 0.55 * hash(i + 300), q = Math.sqrt(1 - y * y);
-    return { p: new Vector3(q * Math.cos(a) * r, y * r * 0.95, q * Math.sin(a) * r), s: 0.008 + 0.017 * hash(i + 340), k: hash(i + 380) * 6 };
-  });
   const o = new Object3D(), up = new Vector3(0, 1, 0), d = new Vector3(), v = new Vector3();
 
   function update(time, dt, pointer, camera, grow) {
@@ -136,12 +132,6 @@ export function buildLattice(U, { small }) {
       o.quaternion.identity(); o.scale.setScalar(0.02 * grow); o.updateMatrix();
       const k = verts.length + i;
       balls.setMatrixAt(k, o.matrix); bg.array[k] = 1;
-    });
-    dust.forEach((p, i) => {
-      o.position.copy(p.p); o.position.y += 0.07 * Math.sin(time * 0.5 + p.k);
-      o.quaternion.identity(); o.scale.setScalar(p.s * grow); o.updateMatrix();
-      const k = verts.length + SIGNALS + i;
-      balls.setMatrixAt(k, o.matrix); bg.array[k] = i % 5 === 0 ? 0.7 : 0;
     });
     balls.instanceMatrix.needsUpdate = rods.instanceMatrix.needsUpdate = true;
     bg.needsUpdate = rg.needsUpdate = true;

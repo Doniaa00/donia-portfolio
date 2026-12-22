@@ -14,7 +14,7 @@ export const LIGHTING = /* glsl */ `
     c += vec3(.95,1.02,1.25)*smoothstep(.55,.93,dot(d,normalize(vec3(-.5,.75,.5))));
     c += vec3(.24,.32,.58)*smoothstep(.11,.0,abs(d.y-.12+.3*d.x))*smoothstep(-.1,.7,d.z);
     c += vec3(.27,.26,.88)*smoothstep(.5,.98,dot(d,normalize(vec3(.92,-.12,-.02))));
-    c += vec3(.05,.22,.30)*smoothstep(.7,.99,dot(d,normalize(vec3(-.6,-.7,.35))));
+    c += vec3(.06,.13,.33)*smoothstep(.7,.99,dot(d,normalize(vec3(-.6,-.7,.35))));
     return c;
   }
   vec3 film(float ndv){

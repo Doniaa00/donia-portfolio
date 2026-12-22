@@ -14,7 +14,7 @@
 <meta property="og:description" content="Engineering Intelligence. Building Trustworthy AI. Machine learning, deep learning and AI for cybersecurity.">
 <meta property="og:image" content="https://doniaa00.github.io/donia-portfolio/assets/social-preview.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Donia Mabrouk, AI Engineer, beside an iridescent sphere inside a network of pearls">
+<meta property="og:image:alt" content="Donia Mabrouk, AI Engineer, beside an iridescent form inside a network of pearls">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,96 +52,128 @@
 </header>
 
 <main id="main">
-<section class="hero" id="home" data-zone>
-  <canvas class="view hero-view" data-view="hero" aria-hidden="true"></canvas>
-  <h1><span>Engineering Intelligence.</span> <span>Building Trustworthy AI.</span></h1>
+<section class="hero wrap" id="home" data-zone>
   <div class="hero-text">
-    <p class="who"><strong>Donia Mabrouk</strong>AI Engineer in Tunisia<br>Machine Learning | Deep Learning | AI for Cybersecurity</p>
+    <h1><span>Engineering Intelligence.</span> <span>Building Trustworthy AI.</span></h1>
+    <p class="who"><strong>Donia Mabrouk, AI Engineer</strong>Machine Learning | Deep Learning | AI for Cybersecurity</p>
     <p class="lede">I build intelligent systems at the intersection of AI, machine learning, and cybersecurity — transforming complex challenges into reliable engineering solutions.</p>
     <div class="actions">
       <a class="btn" href="#projects">Explore my work</a>
       <a class="btn quiet" href="assets/cv.pdf" download="Donia_Mabrouk_CV.pdf">Download my CV <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
     </div>
     <p class="links"><a href="https://github.com/Doniaa00" target="_blank" rel="noopener">View GitHub</a><a href="https://www.linkedin.com/in/donia-mabrouk-19030932a" target="_blank" rel="noopener">Connect on LinkedIn</a></p>
+    <p class="avail"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Tunisia. Available from mid-January 2027 for a PFE internship or a junior AI/ML Engineer role.</p>
   </div>
-  <p class="avail">Available from mid-January 2027 for a PFE internship or a junior AI/ML Engineer role.</p>
+  <canvas class="view " data-view="hero" aria-hidden="true"></canvas>
 </section>
 
-<section class="about wrap" id="about" aria-labelledby="about-t">
-  <h2 id="about-t" class="statement">A final-year Software Engineering student building end-to-end machine learning systems where AI meets cybersecurity.</h2>
+<section class="wrap" id="about" aria-labelledby="about-t">
   <div class="about-grid">
     <img src="assets/doudou.jpeg" width="848" height="1264" alt="Portrait of Donia Mabrouk" loading="lazy">
-    <div class="about-text">
-      <p>I lead a four-person team building an audio deepfake detection system for fraud prevention, with a preregistered evaluation protocol, calibrated risk scoring and 1,900+ automated tests.</p>
-      <p>I have also shipped features on an AI-assisted documentation platform at VERMEG (8,200+ files) and deployed a fraud-detection model with a ROC-AUC of 0.86. I am now pursuing the IBM AI Engineering Professional Certificate.</p>
+    <div>
+      <h2 id="about-t">Machine learning, built to be checked</h2>
+      <div class="prose"><p>I am a final-year Software Engineering student building end-to-end machine learning systems where AI meets cybersecurity.</p>
+      <p>I lead a four-person team building Voice Check, an audio deepfake detection system for fraud prevention. I have also shipped features on an AI-assisted documentation platform at VERMEG and deployed a fraud-detection model for utility customers. I am now pursuing the IBM AI Engineering Professional Certificate.</p></div>
+      <dl class="stats"><div><dd>3.82<small>/4.00</small></dd><dt>GPA, top of class</dt></div><div><dd>1,900+</dd><dt>automated tests on Voice Check</dt></div><div><dd>0.86</dd><dt>ROC-AUC, STEG fraud model</dt></div><div><dd>8,200+</dd><dt>files in the VERMEG guide</dt></div></dl>
     </div>
-    <div class="gpa" data-zone><canvas class="view " data-view="accent" aria-hidden="true"></canvas>
-      <p><strong>3.82<small>/4.00</small></strong>GPA, top of class at MUST University</p></div>
   </div>
 </section>
 
 <section id="projects" aria-labelledby="projects-t">
-  <div class="wrap sec-head"><h2 id="projects-t">Featured projects</h2></div>
+  <div class="wrap head"><h2 id="projects-t">Projects</h2></div>
 
-  <article class="p-audio" id="audio" aria-labelledby="audio-t" data-zone><div class="wrap">
-    <header><h3 id="audio-t">Audio deepfake detection</h3>
-      <div><p class="meta">Audio AI and fraud prevention. Team lead, four people. September 2026 to present</p>
-      <p>A system that classifies voice recordings as authentic, synthetic or uncertain, with a confidence score and a risk level.</p></div></header>
-    <div class="lab">
-      <canvas class="view " data-view="terrain" aria-hidden="true"></canvas>
-      <div class="lab-panel">
-        <div class="seg js-only" role="group" aria-label="Choose a signal">
-          <button type="button" data-clip="0" aria-pressed="true">Natural</button><button type="button" data-clip="1" aria-pressed="false">Synthetic</button><button type="button" data-clip="2" aria-pressed="false">Ambiguous</button><button type="button" id="mic" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Your voice</button>
-        </div>
-        <canvas id="wave" width="840" height="150" aria-hidden="true"></canvas>
+  <article class="project navy" id="audio" aria-labelledby="audio-t"><div class="wrap">
+    <div class="split">
+      <div class="p-text"><h3 id="audio-t">Voice Check: audio deepfake detection</h3>
+        <p class="meta">Team lead, four people. September 2026 to present</p>
+        <p>Helps fraud analysts judge a voice recording. It answers authentic, synthetic or uncertain, with a calibrated score and a risk level.</p>
+        <div class="measure"><h4>Error rate under unseen white noise</h4>
+          <div class="bar"><span>Version 1</span><i style="--v:23.3%"></i><b>23.3%</b></div><div class="bar on"><span>Version 2</span><i style="--v:8.3%"></i><b>8.3%</b></div></div>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>Scikit-learn</li><li>FastAPI</li><li>React</li><li>Docker</li><li>Weights &amp; Biases</li></ul>
+        <div class="actions"><button class="btn" type="button" data-open="audio">Project details</button><a class="btn quiet" href="https://github.com/kahlanzzi/voice-spoofing-detection" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div></div>
+      <figure data-zone>
+        <div class="seg js-only" role="group" aria-label="Choose a signal"><button type="button" data-clip="0" aria-pressed="true">Natural</button><button type="button" data-clip="1" aria-pressed="false">Synthetic</button><button type="button" data-clip="2" aria-pressed="false">Ambiguous</button><button type="button" id="mic" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Your voice</button></div>
+        <div class="plot"><canvas class="view " data-view="terrain" aria-hidden="true"></canvas><span class="y-top">High pitch</span><span class="y-low">Low pitch</span></div>
+        <canvas id="wave" width="1280" height="110" aria-hidden="true"></canvas>
         <div class="band" aria-hidden="true"><span>Authentic</span><span>Uncertain</span><span>Synthetic</span><i id="band-mark"></i></div>
-        <p id="verdict" role="status">Authentic, low risk. The harmonics drift like a real voice.</p>
-        <p class="fine" id="lab-note">Illustration with generated signals, not the model’s output.</p>
-      </div>
+        <figcaption><p id="verdict" role="status">Authentic, low risk. The harmonics drift like a real voice.</p><p class="fine" id="lab-note">Spectrogram above, waveform below, on the same time axis. Generated signals, not the model’s output.</p></figcaption>
+      </figure>
     </div>
     <div class="cols">
-      <div><h4>Completed</h4><ul><li>CNN trained on log-Mel spectrograms</li><li>MFCC + SVM baseline to compare against</li><li>Platt-calibrated risk policy that flags about 10% of borderline validation clips as uncertain</li><li>Preregistered one-time frozen evaluation on an unseen voice-conversion dataset</li></ul></div>
-      <div><h4>Reproducibility</h4><ul><li>Signed experimental protocol</li><li>Test-split guards in code</li><li>Hash-verified feature caches</li><li>75 logged design decisions</li></ul></div>
-      <div class="wip"><h4>In progress: version 2</h4><p>CRNN and AASIST models, trained with augmentation.</p></div>
-      <p class="big"><strong>1,900+</strong>pytest tests running in CI</p>
+      <div><h4>Models</h4><p>A CNN on log-Mel spectrograms, measured against an MFCC + SVM baseline. Version 2 is a CRNN trained with augmentation, chosen from three candidates including AASIST.</p></div>
+      <div><h4>In production</h4><p>Version 2 runs behind a FastAPI service, a React web app and PostgreSQL. 1,900+ pytest tests run in CI, and no audio is kept.</p></div>
+      <div><h4>Still open</h4><p>The training data is synthetic speech from text-to-speech and is easy to separate. The external test was declared invalid, so results on other voice generators are not established.</p></div>
     </div>
-    <div class="p-foot"><ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>Scikit-learn</li><li>Weights &amp; Biases</li><li>Google Colab</li></ul><div class="actions"><button class="btn" type="button" data-open="audio">Project details</button><a class="btn quiet" href="https://github.com/kahlanzzi/voice-spoofing-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div></div>
   </div></article>
 
-  <article class="p-steg" id="steg" aria-labelledby="steg-t"><div class="wrap steg-grid">
-    <div class="steg-text"><h3 id="steg-t">STEG customer fraud detection</h3>
-      <p class="meta">Fraud analytics. 2026</p>
-      <p>Finding fraud among 135,000+ real utility clients, using leak-safe, client-level features built from raw invoice history.</p>
-      <p class="big"><strong>0.86</strong>ROC-AUC on a locked test set, with tuned LightGBM</p></div>
-    <figure data-zone><canvas class="view " data-view="customers" aria-hidden="true"></canvas>
-      <div class="seg js-only" role="group" aria-label="Change the 3D view"><button type="button" data-fraud="1" aria-pressed="true">Fraud cases</button><button type="button" data-fraud="0" aria-pressed="false">What the naive baseline sees</button></div>
-      <figcaption class="fine">About 6% of bars are coloured, the minority share implied by the 94% naive baseline. Positions are illustrative.</figcaption></figure>
-    <div class="steg-card"><h4>Four models benchmarked</h4>
-      <ul class="models"><li>Logistic Regression</li><li>Decision Tree</li><li>Random Forest</li><li class="win">LightGBM <span>tuned, 0.86</span></li></ul></div>
-    <div class="steg-card"><h4>The accuracy trap</h4>
-      <div class="bar"><span>Naive baseline</span><i style="--v:94%"></i><b>94%</b></div><div class="bar on"><span>Model</span><i style="--v:91%"></i><b>91%</b></div>
-      <p>With so few fraud cases, accuracy rewards a baseline that finds none of them.</p></div>
-    <div class="p-foot"><ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>LightGBM</li><li>Streamlit</li></ul><div class="actions"><button class="btn" type="button" data-open="steg">Project details</button><a class="btn quiet" href="https://github.com/Doniaa00/steg-fraud-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
-      <p class="fine">Deployed as a live Streamlit dashboard.</p></div>
+  <article class="project sky" id="steg" aria-labelledby="steg-t"><div class="wrap">
+    <div class="split">
+      <div class="p-text"><h3 id="steg-t">STEG customer fraud detection</h3>
+        <p class="meta">Fraud analytics. 2026</p>
+        <p>Ranks 135,000+ real utility clients by fraud risk, using only their billing and meter history: 4.48 million invoices turned into 68 leak-safe features.</p>
+        <p class="num"><strong>0.86</strong>ROC-AUC on a locked test set, with tuned LightGBM</p>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>LightGBM</li><li>Streamlit</li></ul>
+        <div class="actions"><a class="btn" href="https://steg-fraud-detection-kvjvdh8wqvjgo4toqjy6ac.streamlit.app/" target="_blank" rel="noopener">Live dashboard <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><button class="btn quiet" type="button" data-open="steg">Project details</button><a class="btn quiet" href="https://github.com/Doniaa00/steg-fraud-detection" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div></div>
+      <figure data-zone>
+        <div class="seg js-only" role="group" aria-label="Change the 3D view"><button type="button" data-fraud="1" aria-pressed="true">Fraud cases</button><button type="button" data-fraud="0" aria-pressed="false">What “no fraud” would miss</button></div>
+        <div class="plot"><canvas class="view " data-view="meters" aria-hidden="true"></canvas></div>
+        <div class="meters"><p><strong>2.9%</strong>fraud when the meter was never replaced<span>112,891 clients</span></p><p><strong>18.9%</strong>when it was replaced<span>22,602 clients</span></p></div>
+        <figcaption class="fine">Block size and share of raised bars follow the real figures. Positions inside a block are random.</figcaption>
+      </figure>
+    </div>
+    <div class="cols">
+      <div><h4>Models compared</h4><div class="bar tight"><span>Decision Tree</span><i style="--v:80.9%"></i><b>0.809</b></div><div class="bar tight"><span>Logistic Regression</span><i style="--v:82.7%"></i><b>0.827</b></div><div class="bar tight"><span>Random Forest</span><i style="--v:83.3%"></i><b>0.833</b></div><div class="bar tight on"><span>LightGBM, tuned</span><i style="--v:84.9%"></i><b>0.849</b></div><p class="fine">Cross-validated ROC-AUC</p></div>
+      <div><h4>The accuracy trap</h4><p>The model is 91% accurate. Calling every client honest scores 94% and catches nobody, so the project is judged on ranking, not accuracy.</p></div>
+      <div><h4>Leakage found</h4><p>Fraud labels barely exist before 2005: they record when a client was caught. That finding decided which features could be used.</p></div>
+    </div>
+  </div></article>
+
+  <article class="project" id="rag" aria-labelledby="rag-t"><div class="wrap">
+    <div class="split">
+      <div class="p-text"><h3 id="rag-t">RAG assistant for research papers</h3>
+        <p class="meta">LLMs and retrieval. 2026, in progress</p>
+        <p>Answers questions from 51 machine learning papers and cites its sources. When the papers hold no answer, it says so.</p>
+        <p class="num"><strong>96%</strong>of questions find the right paper in the top five, after reranking</p>
+        <ul class="tags" aria-label="Technologies"><li>Python</li><li>BM25</li><li>BGE-M3</li><li>Qdrant</li><li>Ollama</li><li>GROBID</li></ul>
+        <div class="actions"><button class="btn" type="button" data-open="rag">Project details</button><a class="btn quiet" href="https://github.com/Doniaa00/rag-paper-assistant" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div></div>
+      <figure data-zone>
+        <div class="seg stack js-only" role="group" aria-label="Choose a question">
+          <button type="button" data-question="0" data-answer="Answered from the five coloured papers." aria-pressed="true">How does SMOTE generate synthetic samples?</button>
+          <button type="button" data-question="1" data-answer="Answered from the five coloured papers." aria-pressed="false">Why can an accurate fraud detector still be risky?</button>
+          <button type="button" data-question="2" data-answer="Declined. None of the papers answers this, so no evidence is used." aria-pressed="false">How much sunlight does a solar panel need?</button></div>
+        <div class="plot"><canvas class="view " data-view="papers" aria-hidden="true"></canvas></div>
+        <figcaption><p id="rag-answer" role="status">Answered from the five coloured papers.</p><p class="fine">One tower per paper, one tile per text chunk: 1,834 in total. Questions and evidence come from the project’s evaluation set.</p></figcaption>
+      </figure>
+    </div>
+    <div class="cols">
+      <div><h4>Right paper in the top five</h4><div class="bar tight"><span>Keyword search</span><i style="--v:83%"></i><b>83%</b></div><div class="bar tight"><span>Dense search</span><i style="--v:92%"></i><b>92%</b></div><div class="bar tight"><span>Both, fused</span><i style="--v:79%"></i><b>79%</b></div><div class="bar tight on"><span>Fused, reranked</span><i style="--v:96%"></i><b>96%</b></div></div>
+      <div><h4>Checked answers</h4><p>A guard rejects citations to papers that were not retrieved. Citations are accurate in 87.5% of answers, and the language model runs locally.</p></div>
+      <div><h4>Still open</h4><p>The evaluation set has 30 questions, 24 of them answerable. It is large enough to compare designs, too small for fine differences.</p></div>
+    </div>
   </div></article>
 
   <div class="wrap pair">
-    <article class="p-pharma" id="pharmasmart" aria-labelledby="ph-t" data-tilt data-zone>
-      <canvas class="view " data-view="shelves" aria-hidden="true"></canvas>
-      <div><h3 id="ph-t">PharmaSmart</h3><p class="meta">AI pharmacy stock management. 2026</p>
-      <p>Demand-forecasting and expiry-risk models, served through a Flask REST API and MySQL, with CI/CD retraining. In the stock wall, coloured packs stand for expiry risk.</p>
-      <p class="big"><strong>80%+</strong>forecast accuracy</p>
-      <ul class="tags" aria-label="Technologies"><li>TensorFlow</li><li>Flask REST API</li><li>MySQL</li><li>GitHub Actions</li></ul><div class="actions"><button class="btn" type="button" data-open="pharmasmart">Project details</button></div></div>
+    <article id="pharmasmart" aria-labelledby="ph-t">
+      <div class="plot" data-zone><canvas class="view " data-view="shelves" aria-hidden="true"></canvas></div>
+      <h3 id="ph-t">PharmaSmart</h3><p class="meta">AI pharmacy stock management. 2026</p>
+      <p>Demand-forecasting and expiry-risk models, served through a Flask REST API and MySQL, with CI/CD retraining. On the shelves, coloured packs stand for expiry risk.</p>
+      <p class="num"><strong>80%+</strong>forecast accuracy</p>
+      <ul class="tags" aria-label="Technologies"><li>TensorFlow</li><li>Flask REST API</li><li>MySQL</li><li>GitHub Actions</li></ul>
+      <div class="actions"><button class="btn" type="button" data-open="pharmasmart">Project details</button></div>
     </article>
-    <article class="p-patient" id="patient" aria-labelledby="pa-t" data-tilt data-zone>
-      <canvas class="view " data-view="face" aria-hidden="true"></canvas>
-      <div><h3 id="pa-t">Patient recognition and secure data</h3><p class="meta">Computer vision and data security. 2025</p>
-      <p>Real-time facial recognition on an encrypted, role-based database.</p>
-      <div class="bar"><span>Before</span><i style="--v:100%"></i><b>15 s</b></div><div class="bar on"><span>After</span><i style="--v:30%"></i><b>4.5 s</b></div>
-      <p class="fine">Record retrieval time, 70% lower.</p>
-      <ul class="tags" aria-label="Technologies"><li>OpenCV</li><li>Flask</li><li>MySQL</li></ul><div class="actions"><button class="btn" type="button" data-open="patient">Project details</button></div></div>
+    <article id="patient" aria-labelledby="pa-t">
+      <div class="plot" data-zone><canvas class="view " data-view="face" aria-hidden="true"></canvas></div>
+      <h3 id="pa-t">Patient recognition</h3><p class="meta">Computer vision and data security. 2025</p>
+      <p>Real-time facial recognition that opens the right record, on an encrypted, role-based database behind a Flask API.</p>
+      <p class="num"><strong>15 s to 4.5 s</strong>to retrieve a patient record, 70% less</p>
+      <ul class="tags" aria-label="Technologies"><li>OpenCV</li><li>Flask</li><li>MySQL</li></ul>
+      <div class="actions"><button class="btn" type="button" data-open="patient">Project details</button><a class="btn quiet" href="https://github.com/Doniaa00/patient-recognition-system" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
     </article>
   </div>
+
+  <div class="wrap more"><h3>Also on GitHub</h3>
+    <a href="https://github.com/Doniaa00/machine-learning-portfolio/tree/main/practical-projects/Heart-Disease-Prediction" target="_blank" rel="noopener"><strong>Heart disease prediction</strong><span>Five classifiers on 918 patients, tuned for recall because a missed diagnosis costs most. Random Forest reaches 91.2% recall on the test set.</span><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+    <a href="https://github.com/Doniaa00?tab=repositories" target="_blank" rel="noopener"><strong>All repositories</strong><span>Notebooks, coursework and this website.</span><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
 </section>
 
 <section class="wrap" id="experience" aria-labelledby="exp-t">
@@ -168,23 +200,23 @@
   <div class="edu"><div><h2 id="edu-t">Education</h2>
     <h3>Bachelor’s Degree in Software Engineering</h3><p>MUST University<br>September 2024 – June 2027 (expected)</p>
     <p>Coursework completed January 2027. Final-year project (PFE) defense June 2027.</p></div>
-    <div><p class="big"><strong>3.82<small>/4.00</small></strong>GPA, top of class</p>
+    <div><p class="num"><strong>3.82<small>/4.00</small></strong>GPA, top of class</p>
     <h4>Coursework</h4><ul class="course"><li>Machine Learning</li><li>Artificial Intelligence</li><li>Computer Vision</li><li>Computer &amp; Network Security</li><li>Cloud Computing (AWS)</li></ul></div></div>
 </section>
 
 <section class="wrap" id="credentials" aria-labelledby="cred-t">
-  <div class="sec-head"><h2 id="cred-t">Credentials &amp; Achievements</h2><a class="btn quiet" id="credly-all" hidden target="_blank" rel="noopener">View All Verified Credentials <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
+  <div class="head"><h2 id="cred-t">Credentials &amp; Achievements</h2><a class="btn quiet" id="credly-all" hidden target="_blank" rel="noopener">View All Verified Credentials <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a></div>
   <ul class="creds">
-    <li class="cred ibm" data-tilt><svg viewBox="0 0 120 120" role="img" aria-label="6 of 13 courses completed"><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(0.00 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(27.69 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(55.38 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(83.08 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(110.77 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(138.46 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(166.15 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(193.85 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(221.54 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(249.23 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(276.92 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(304.62 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(332.31 60 60)"/><text x="60" y="66" text-anchor="middle">6/13</text><text class="s" x="60" y="82" text-anchor="middle">courses</text></svg>
+    <li class="cred ibm"><svg viewBox="0 0 120 120" role="img" aria-label="6 of 13 courses completed"><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(0.00 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(27.69 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(55.38 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(83.08 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(110.77 60 60)"/><path class="on" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(138.46 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(166.15 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(193.85 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(221.54 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(249.23 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(276.92 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(304.62 60 60)"/><path class="" d="M60 8a52 52 0 0 1 21 4.4" transform="rotate(332.31 60 60)"/><text x="60" y="66" text-anchor="middle">6/13</text><text class="s" x="60" y="82" text-anchor="middle">courses</text></svg>
       <div><span class="status">In progress</span><h3>IBM AI Engineering Professional Certificate</h3><p>IBM/Coursera</p>
       <p class="fine">Covered so far: Machine Learning with Python, Deep Learning with Keras, TensorFlow &amp; PyTorch. Includes the Advanced Deep Learning Specialist badge.</p></div></li>
-    <li class="cred" data-cred="aws" data-tilt><span class="year">2026</span><h3>AWS Machine Learning Foundations</h3><p>AWS</p></li><li class="cred" data-cred="vision" data-tilt><span class="year">2025</span><h3>Computer Vision</h3><p>IBM/Coursera</p></li><li class="cred" data-cred="google" data-tilt><span class="year">2025</span><h3>Google IT Support Professional Certificate</h3><p>Google/Coursera</p></li><li class="cred" data-cred="nvidia" data-tilt><span class="year">2026</span><h3>Deep Learning Foundations</h3><p>NVIDIA</p></li>
+    <li class="cred" data-cred="aws"><span class="year">2026</span><h3>AWS Machine Learning Foundations</h3><p>AWS</p></li><li class="cred" data-cred="vision"><span class="year">2025</span><h3>Computer Vision</h3><p>IBM/Coursera</p></li><li class="cred" data-cred="google"><span class="year">2025</span><h3>Google IT Support Professional Certificate</h3><p>Google/Coursera</p></li><li class="cred" data-cred="nvidia"><span class="year">2026</span><h3>Deep Learning Foundations</h3><p>NVIDIA</p></li>
   </ul>
 </section>
 
 <section class="skills" id="skills" aria-labelledby="skills-t"><div class="wrap">
-  <div class="sec-head"><h2 id="skills-t">Technical skills</h2><p class="js-only">Select a group to bring it to the front.</p></div>
-  <div class="net" data-zone><canvas class="view " data-view="network" aria-hidden="true"></canvas><div id="labels" aria-hidden="true"></div></div>
+  <div class="head"><h2 id="skills-t">Technical skills</h2><p class="js-only">One node per skill. Select a group to highlight it.</p></div>
+  <canvas class="view " data-view="skills" aria-hidden="true"></canvas>
   <div class="groups"><div class="group"><h3><button type="button" data-cluster="0" aria-pressed="true">Machine learning and AI</button></h3><ul><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>Scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>CNNs</li><li>SVM</li><li>OpenCV</li><li>NLP</li></ul></div><div class="group"><h3><button type="button" data-cluster="1" aria-pressed="false">Audio and evaluation</button></h3><ul><li>Audio Deepfake Detection</li><li>Log-Mel</li><li>MFCC</li><li>EER</li><li>ROC-AUC</li><li>Model Calibration</li><li>Cross-Dataset Evaluation</li></ul></div><div class="group"><h3><button type="button" data-cluster="2" aria-pressed="false">Cybersecurity</button></h3><ul><li>Network Security</li><li>pfSense Firewall</li><li>DMZ</li><li>VLAN Segmentation</li><li>Active Directory</li><li>Fraud &amp; Spoofing Detection</li></ul></div><div class="group"><h3><button type="button" data-cluster="3" aria-pressed="false">MLOps and tools</button></h3><ul><li>Weights &amp; Biases</li><li>Google Colab</li><li>pytest</li><li>Git</li><li>GitHub</li><li>GitHub Actions (CI/CD)</li><li>Linux</li><li>AWS S3</li><li>AWS Lambda</li></ul></div><div class="group"><h3><button type="button" data-cluster="4" aria-pressed="false">Data and backend</button></h3><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>SQL</li><li>MySQL</li><li>ETL Pipelines</li><li>Flask</li><li>REST APIs</li><li>Java</li><li>Spring Boot</li><li>JavaScript</li><li>PHP</li><li>C</li></ul></div></div>
   <p class="langs">Languages: Arabic (native), English (fluent), French (fluent), Italian (basic)</p>
 </div></section>
@@ -209,23 +241,34 @@
 
 <dialog id="d-audio" aria-labelledby="d-audio-t"><div class="dialog-body">
 <button class="round close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-<h2 id="d-audio-t">Audio deepfake (voice-spoofing) detection system</h2><p class="meta">Team lead of four people. September 2026 to present</p>
-<h3>What it does</h3><p>Classifies voice recordings as authentic, synthetic or uncertain, with a confidence score and a risk level, for fraud prevention.</p>
-<h3>Models</h3><p>A CNN designed and trained on log-Mel spectrograms (FoR), against an MFCC + SVM baseline.</p>
-<h3>Evaluation</h3><p>A one-time frozen evaluation on an unseen voice-conversion dataset (DEEP-VOICE), preregistered in advance.</p>
-<h3>Risk policy</h3><p>Platt-calibrated, with an abstention band that flags about 10% of borderline validation clips as uncertain.</p>
-<h3>Reproducibility</h3><ul><li>Signed experimental protocol</li><li>Test-split guards in code</li><li>Hash-verified feature caches</li><li>75 logged design decisions</li><li>1,900+ pytest tests in CI, with Weights &amp; Biases tracking</li></ul>
-<h3>In progress</h3><p>Version 2 (CRNN/AASIST) with augmentation.</p>
-<div class="dialog-foot"><a class="btn quiet" href="https://github.com/kahlanzzi/voice-spoofing-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
+<h2 id="d-audio-t">Voice Check: audio deepfake detection</h2><p class="meta">Team lead of four people. September 2026 to present</p>
+<h3>What it does</h3><p>Fraud analysts upload a recording or speak into the microphone. Voice Check analyses it in 2-second windows and answers authentic, synthetic or uncertain, with a calibrated score, a low, medium or high risk level and a timeline. The analyst makes the decision.</p>
+<h3>Models</h3><p>Version 1 is a CNN on log-Mel spectrograms, measured against an MFCC + SVM baseline. Version 2 was chosen from three candidates (an augmented CNN, a CRNN and AASIST). The CRNN won and is the model in production.</p>
+<h3>Risk policy</h3><p>Scores are Platt-calibrated. An abstention band reports about 10% of borderline validation clips as uncertain instead of forcing an answer.</p>
+<h3>Platform</h3><p>FastAPI, a React and TypeScript web app, PostgreSQL and Docker Compose, with images built in CI. Audio is deleted when processing finishes.</p>
+<h3>Reproducibility</h3><ul><li>Signed experimental protocol</li><li>Test-split guards in code</li><li>Hash-verified feature caches and model bundles</li><li>75 logged design decisions</li><li>1,900+ pytest tests in CI, with Weights &amp; Biases tracking</li></ul>
+<h3>What the results do not show</h3><p>The training data (FoR, text-to-speech) is easy to separate: both models and the simple baseline reach an equal error rate near 0.1% on its test split. The one planned external test, on DEEP-VOICE, was declared invalid, so detection of voices from other generators is not established.</p>
+<div class="dialog-foot"><a class="btn quiet" href="https://github.com/kahlanzzi/voice-spoofing-detection" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
 </div></dialog>
 <dialog id="d-steg" aria-labelledby="d-steg-t"><div class="dialog-body">
 <button class="round close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
 <h2 id="d-steg-t">STEG customer fraud detection</h2><p class="meta">2026</p>
-<h3>Data</h3><p>135,000+ real utility clients (STEG, Kaggle), with leak-safe, client-level features built from raw invoice history.</p>
-<h3>Benchmark</h3><p>Logistic Regression, Random Forest, Decision Tree and LightGBM. LightGBM was tuned to ROC-AUC 0.86 on a locked test set.</p>
-<h3>Class imbalance</h3><p>The analysis exposed an accuracy trap: 91% accuracy against a 94% naive baseline.</p>
-<h3>Delivery</h3><p>Deployed as a live Streamlit dashboard.</p>
-<div class="dialog-foot"><a class="btn quiet" href="https://github.com/Doniaa00/steg-fraud-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
+<h3>Data</h3><p>4.48 million invoices from the Tunisian electricity and gas company (STEG, Kaggle), aggregated into 68 features for each of 135,493 clients. 5.6% of clients are labelled as fraud.</p>
+<h3>Leakage</h3><p>Fraud labels are almost absent before 2005, so the label shows when a client was caught, not the full history. That finding shaped which features were allowed into the model. Two preprocessing leaks were also found and fixed.</p>
+<h3>Benchmark</h3><p>Four models compared under identical conditions. Tuned LightGBM had the best cross-validated ROC-AUC (0.849) and then scored 0.859 on the locked test set, used once.</p>
+<h3>Reading the result</h3><p>PR-AUC is 0.334, about six times the 0.056 no-skill baseline. At the chosen threshold the model catches 48% of fraud cases, and 32% of the clients it flags are fraud.</p>
+<h3>Delivery</h3><p>A live Streamlit dashboard scores real held-out clients or a profile you build yourself.</p>
+<div class="dialog-foot"><a class="btn" href="https://steg-fraud-detection-kvjvdh8wqvjgo4toqjy6ac.streamlit.app/" target="_blank" rel="noopener">Live dashboard <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><a class="btn quiet" href="https://github.com/Doniaa00/steg-fraud-detection" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
+</div></dialog>
+<dialog id="d-rag" aria-labelledby="d-rag-t"><div class="dialog-body">
+<button class="round close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+<h2 id="d-rag-t">RAG assistant for ML research papers</h2><p class="meta">2026, in progress</p>
+<h3>What it does</h3><p>Answers questions from 51 research papers on fraud detection, anomaly detection and class imbalance, and cites the paper behind each claim.</p>
+<h3>Retrieval</h3><p>Papers are parsed with GROBID and split by section into 1,834 chunks. BM25 and BGE-M3 dense search run side by side, their rankings are fused, and a cross-encoder reranks the result.</p>
+<h3>Generation</h3><p>Qwen2.5 3B runs locally through Ollama. A citation guard checks that every cited paper was in the retrieved evidence.</p>
+<h3>Evaluation</h3><p>30 hand-written questions, including six that the papers cannot answer. The right paper is in the top five for 96% of the 24 answerable questions. Citations are accurate in 87.5% of answers, and refusals are correct in at least 93%.</p>
+<h3>Known limits</h3><p>The evaluation set is small, and the guard confirms that a cited paper was retrieved, not that it supports the exact sentence.</p>
+<div class="dialog-foot"><a class="btn quiet" href="https://github.com/Doniaa00/rag-paper-assistant" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
 </div></dialog>
 <dialog id="d-pharmasmart" aria-labelledby="d-pharmasmart-t"><div class="dialog-body">
 <button class="round close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -240,6 +283,7 @@
 <h3>Recognition</h3><p>Real-time facial recognition built with OpenCV.</p>
 <h3>Result</h3><p>Patient record retrieval time cut by 70%, from 15 seconds to 4.5 seconds.</p>
 <h3>Security</h3><p>An encrypted, role-based MySQL database behind a Flask API.</p>
-<div class="dialog-foot"><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
+<h3>Public repository</h3><p>It includes a demo that runs in the browser with 500 synthetic patients. Recognition is simulated in that demo.</p>
+<div class="dialog-foot"><a class="btn quiet" href="https://github.com/Doniaa00/patient-recognition-system" target="_blank" rel="noopener">Code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a><span><button class="round" type="button" data-step="-1" aria-label="Previous project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="round" type="button" data-step="1" aria-label="Next project"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></span></div>
 </div></dialog>
 </body></html>

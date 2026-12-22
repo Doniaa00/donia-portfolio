@@ -1,7 +1,7 @@
 // Waveform drawn from the same generated signals as the 3D spectrogram.
 export function initWave(canvas, reduced) {
   const g = canvas.getContext('2d');
-  const N = 105;
+  const N = 160;
   const hash = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
   const shape = [
     (x) => (0.12 + 0.88 * Math.abs(Math.sin(x * 0.11 + 1.3 * Math.sin(x * 0.043)))) * (0.45 + 0.55 * hash(x, 1)) * (Math.sin(x * 0.05 + 1) > -0.72 ? 1 : 0.12),
@@ -19,7 +19,7 @@ export function initWave(canvas, reduced) {
     let moving = !!mic;
     if (mic) mic.getByteTimeDomainData(buf);
     for (let i = 0; i < N; i++) {
-      const target = mic ? Math.min(1, Math.abs(buf[i * 19] - 128) / 40) : shape[clip](i);
+      const target = mic ? Math.min(1, Math.abs(buf[i * 12] - 128) / 40) : shape[clip](i);
       cur[i] += (target - cur[i]) * (reduced ? 1 : mic ? 0.4 : 0.14);
       if (Math.abs(target - cur[i]) > 0.004) moving = true;
       const h = Math.max(3, cur[i] * canvas.height * 0.94);

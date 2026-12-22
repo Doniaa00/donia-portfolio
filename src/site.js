@@ -22,7 +22,7 @@ if (!reduced && hover) {
 }
 function goTo(el, focus = true) {
   // Sections carry generous top padding; land on their content instead of the empty space.
-  const pad = parseFloat(getComputedStyle(el.id === 'projects' ? $('.sec-head', el) : el).paddingTop) || 0;
+  const pad = parseFloat(getComputedStyle(el.id === 'projects' ? $('.head', el) : el).paddingTop) || 0;
   const offset = el.id === 'home' ? 0 : el.closest('article') && pad < 60 ? -90 : pad - 110;
   if (lenis) lenis.scrollTo(el, { offset, duration: 1.2, force: true });
   else scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset, behavior: reduced ? 'auto' : 'smooth' });
@@ -133,9 +133,14 @@ mic.addEventListener('click', async () => {
     note.textContent = 'The microphone is blocked. Allow it in your browser’s site settings, then try again.';
   }
 });
-if (!reduced) ScrollTrigger.create({ trigger: '.lab', start: 'top bottom', end: 'bottom top', onLeave: () => session && $('[data-clip="0"]').click(), onLeaveBack: () => session && $('[data-clip="0"]').click() });
+if (!reduced) ScrollTrigger.create({ trigger: '#audio figure', start: 'top bottom', end: 'bottom top', onLeave: () => session && $('[data-clip="0"]').click(), onLeaveBack: () => session && $('[data-clip="0"]').click() });
 
 $$('[data-fraud]').forEach((b) => b.addEventListener('click', () => { press('[data-fraud]', b); stage?.setFraud(+b.dataset.fraud); }));
+$$('[data-question]').forEach((b) => b.addEventListener('click', () => {
+  press('[data-question]', b);
+  stage?.setQuestion(+b.dataset.question);
+  $('#rag-answer').textContent = b.dataset.answer;
+}));
 $$('[data-cluster]').forEach((b) => b.addEventListener('click', () => { press('[data-cluster]', b); stage?.setFocus(+b.dataset.cluster); }));
 
 /* Project details */
@@ -190,21 +195,13 @@ dialogs.forEach((d, i) => {
 if (!reduced) {
   gsap.from('h1 span', { yPercent: 28, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, clearProps: 'all' });
   const px = () => Math.max(18, innerWidth * 0.05);
-  const audio = $('.p-audio');
+  const audio = $('#audio');
   const inset = (p) => { audio.style.setProperty('--inset', `${(px() * (1 - p)).toFixed(1)}px`); audio.style.setProperty('--round', `${(36 * (1 - p)).toFixed(1)}px`); };
   ScrollTrigger.create({ trigger: audio, start: 'top 90%', end: 'top 15%', onUpdate: (s) => inset(s.progress), onRefresh: (s) => inset(s.progress) });
   const rail = $('.rail');
   ScrollTrigger.create({ trigger: '.line', start: 'top 60%', end: 'bottom 65%', onUpdate: (s) => rail.style.setProperty('--p', s.progress), onRefresh: (s) => rail.style.setProperty('--p', s.progress) });
   $$('.bar').forEach((b) => gsap.from($('i', b), { scaleX: 0, transformOrigin: 'left', duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 90%', once: true } }));
-  gsap.from('.creds .cred', { y: 34, rotateX: -10, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'all', scrollTrigger: { trigger: '.creds', start: 'top 82%', once: true } });
-  if (hover) $$('[data-tilt]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 4).toFixed(2)}deg`);
-      el.style.setProperty('--rx', `${((0.5 - (e.clientY - r.top) / r.height) * 3.5).toFixed(2)}deg`);
-    });
-    el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
-  });
+  gsap.from('.creds .cred', { y: 34, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'all', scrollTrigger: { trigger: '.creds', start: 'top 82%', once: true } });
 }
 
 /* Contact */
@@ -252,7 +249,6 @@ function fallback() {
   stage = null;
   root.classList.add('no-3d');
   mic.hidden = true;
-  $('#labels').hidden = true;
   setStills();
 }
 function hasWebGL() {
@@ -270,7 +266,7 @@ function load3D() {
   s.onerror = fallback;
   s.onload = () => {
     try {
-      stage = window.DoniaScenes.start($$('.view'), { reduced, dark: root.dataset.theme === 'dark', labels: $('#labels'), onLost: fallback });
+      stage = window.DoniaScenes.start($$('.view'), { reduced, dark: root.dataset.theme === 'dark', onLost: fallback });
       if (navigator.mediaDevices?.getUserMedia && !reduced) mic.hidden = false;
       window.__stage = stage;
     } catch (err) { console.warn('3D unavailable, showing still images.', err); fallback(); }

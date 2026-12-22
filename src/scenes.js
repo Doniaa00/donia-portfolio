@@ -6,7 +6,9 @@ import {
   RGBAFormat, FloatType, UnsignedByteType, NearestFilter, LinearFilter, RepeatWrapping,
   ClampToEdgeWrapping, Vector2, Vector3, Vector4,
 } from 'three';
-import { buildFormations, FORMATIONS, nodes, hubs } from './formations.js';
+import { buildFormations, FORMATIONS, WIDTH } from './formations.js';
+import { CLUSTERS } from './skills.js';
+import { EVIDENCE } from './project-data.js';
 import { buildSpectrogram, SPEC_W, SPEC_H } from './spectrogram.js';
 import { buildLattice } from './lattice.js';
 import { LIGHTING } from './lighting.js';
@@ -35,7 +37,7 @@ const VERT = /* glsl */ `
   attribute float aId; attribute vec4 aRand;
   uniform sampler2D uPos, uAxis, uSpecTex;
   uniform float uWidth, uRows, uForm, uTime, uOff, uAspect, uFocus, uGrow, uFraud, uScan, uThick;
-  uniform vec2 uPtr; uniform float uPtrOn; uniform vec4 uMix;
+  uniform vec2 uPtr; uniform float uPtrOn; uniform vec4 uMix; uniform float uPick[5];
   varying vec3 vN, vV; varying float vY, vLit, vHot;
   vec4 fetch(sampler2D t){
     float r = floor(aId/uWidth);
@@ -44,18 +46,31 @@ const VERT = /* glsl */ `
   void main(){
     vec4 P = fetch(uPos), X = fetch(uAxis); float hot = 0.;
     float order = aRand.w;
-    if(uForm<.5){                               // spectrogram
-      float e = dot(texture2D(uSpecTex, vec2(P.x/3.2*.42+uOff, clamp(.5-P.z/1.8,.01,.99))), uMix);
-      hot = e; if(P.w>0.) P.w += .62*e; order = .5+P.x/3.6;
-    } else if(uForm<1.5){                       // customers
-      P.w = mix(mix(P.w,.05,X.w), P.w, uFraud); X.w *= uFraud; order = length(P.xz)/1.7;
-    } else if(uForm<2.5){                       // shelves
-      P.w += step(.03,P.w)*.03*sin(uTime*.9+P.x*2.4+P.y); order = .5+P.x/3.6;
-    } else if(uForm<3.5){                       // face, with a scan line
+    if(uForm<.5){                               // spectrogram: time runs left to right
+      float e = dot(texture2D(uSpecTex, vec2(P.x/3.2*.42+uOff, clamp(.5-P.z/1.7,.01,.99))), uMix);
+      hot = e; if(P.w>0.) P.w += .6*e; order = .5+P.x/3.2;
+    } else if(uForm<1.5){                       // clients by meter history
+      P.w = mix(mix(P.w,.03,X.w), P.w, uFraud); X.w *= uFraud; order = .5+P.x/3.2;
+    } else if(uForm<2.5){                       // papers: the evidence for one question lights up
+      float on = 0.;
+      for(int i=0;i<5;i++) on = max(on, 1.-step(.5,abs(X.w-uPick[i])));
+      X.w = on; order = P.y/1.45;
+    } else if(uForm<3.5){                       // stock shelves
+      order = .5+P.x/3.2;
+    } else if(uForm<4.5){                       // face, with a scan line
       hot = exp(-pow((P.y-uScan)*9.,2.)); P.w += .05*hot; order = .5-P.y/2.6;
-    } else {                                    // skill network
-      float id = floor(X.w*10.+.5)-1.;
-      X.w = id<0. ? 0. : (abs(id-uFocus)<.5 ? 1. : 0.);
+    } else {                                    // skills: each cluster turns on its own axis
+      float id = X.w-1., col = 3.2/5.;
+      float cx = (id+.5)*col-1.6;
+      if(id>=0.){
+        float on = 1.-step(.5,abs(id-uFocus));
+        float an = uTime*(.16+.22*on)+id*.9, c = cos(an), s = sin(an);
+        vec3 q = P.xyz-vec3(cx,0.,0.);
+        P.xyz = vec3(cx,0.,0.)+vec3(c*q.x-s*q.z,q.y,s*q.x+c*q.z)*(1.+.12*on);
+        X.xz = vec2(c*X.x-s*X.z,s*X.x+c*X.z);
+        X.w = on;
+      }
+      order = .5+P.x/3.2;
     }
     float g = smoothstep(0.,1., clamp(uGrow*1.6-clamp(order,0.,1.)*.6,0.,1.));
     vec3 pos = P.xyz, ax = normalize(X.xyz+1e-5);
@@ -95,21 +110,23 @@ const FRAG = /* glsl */ `
     gl_FragColor = vec4(finish(mix(L,D,uDark)),1.);
   }`;
 
-// scale and x/y are in view units: 1 = half the smaller side of the view.
+// Bar scenes use one-point perspective: the camera faces the page squarely and the front edge of
+// the scene (at depth `front`) spans exactly the full width of its frame, so labels underneath line up.
+// y lifts the scene in world units; tilt looks down from above.
 const VIEWS = {
-  hero: { scale: 0.6, y: -0.1, tilt: 0.2, yaw: 0, spin: 0.1 },
-  accent: { scale: 0.92, tilt: 0.2, yaw: 1, spin: 0.14 },
-  terrain: { fit: [3.75, 2.25], tilt: 0.56, yaw: -0.36, y: -0.06, thick: 0.0175, floor: 0.26, dark: true },
-  customers: { fit: [3.6, 3.0], tilt: 0.88, yaw: 0.3, y: -0.04, thick: 0.0205, spin: 0.05 },
-  shelves: { fit: [3.1, 2.4], tilt: 0.05, yaw: 0.3, thick: 0.021, floor: 0.9 },
-  face: { fit: [2.0, 2.6], tilt: 0.02, yaw: 0.42, thick: 0.0175 },
-  network: { fit: [4.1, 2.6], tilt: 0, yaw: 0, thick: 0.013 },
+  hero: { scale: 0.68, tilt: 0.16, spin: 0.1 },
+  terrain: { front: 0.85, tilt: 0.6, y: -0.2, thick: 0.0172, floor: 0.26, dark: true },
+  meters: { front: 0.75, tilt: 0.62, y: -0.13, thick: 0.0168 },
+  papers: { front: 0.09, tilt: 0.24, y: -0.76, thick: 0.05, solid: true },
+  shelves: { front: 0.2, tilt: 0.1, y: 0, thick: 0.0215, floor: 0.9 },
+  face: { front: 0, w: 4.2, tilt: 0.02, yaw: 0.34, y: 0, thick: 0.0172 },
+  skills: { front: 0, tilt: 0.26, y: 0, thick: 0.0052 },
 };
-const FOV = 28, DIST = 10;
+const FOV = 28, DIST = 10, DIST_FLAT = 5;
 const HALF = Math.tan((FOV * Math.PI) / 360) * DIST;
 
 function start(elements, opts = {}) {
-  const { reduced = false, labels = null } = opts;
+  const { reduced = false } = opts;
   const small = innerWidth < 900;
   const COUNT = small ? 5200 : 12000;
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -120,6 +137,8 @@ function start(elements, opts = {}) {
 
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 60);
   camera.position.z = DIST;
+  const flat = new PerspectiveCamera(30, 1, 0.1, 40);
+  flat.position.z = DIST_FLAT;
 
   const table = buildFormations(COUNT);
   const dataTex = (data) => {
@@ -147,7 +166,7 @@ function start(elements, opts = {}) {
     uWidth: { value: table.width }, uRows: { value: table.rows }, uForm: { value: 0 },
     uTime: { value: 0 }, uOff: { value: 0 }, uAspect: { value: 1 }, uFocus: { value: 0 }, uGrow: { value: 1 },
     uFraud: { value: 1 }, uScan: { value: 0 }, uThick: { value: 0.02 }, uFloor: { value: 1 },
-    uPtr: { value: new Vector2(9, 9) }, uPtrOn: { value: 0 }, uMix: { value: new Vector4(1, 0, 0, 0) },
+    uPtr: { value: new Vector2(9, 9) }, uPtrOn: { value: 0 }, uMix: { value: new Vector4(1, 0, 0, 0) }, uPick: { value: EVIDENCE[0].map((p) => p + 1) },
     uLamp: { value: new Vector3(0.1, 0.13, 0.66) }, uDark: { value: 0 },
   };
   const barScene = new Scene(), barGroup = new Group();
@@ -156,7 +175,7 @@ function start(elements, opts = {}) {
   const lattice = buildLattice(U, { small });
   const latScene = new Scene(); latScene.add(lattice.group);
 
-  const S = { time: 0, dark: opts.dark ? 1 : 0, darkTo: opts.dark ? 1 : 0, mix: new Vector4(1, 0, 0, 0), fraud: 1, focus: 0, mic: null, yaw: 0, pitch: 0, on: true, manual: false };
+  const S = { time: 0, dark: opts.dark ? 1 : 0, darkTo: opts.dark ? 1 : 0, mix: new Vector4(1, 0, 0, 0), fraud: 1, focus: 0, mic: null, on: true, manual: false };
 
   const views = elements.map((el) => {
     const v = { el, ctx: el.getContext('2d'), kind: el.dataset.view, cfg: VIEWS[el.dataset.view], seen: false, grow: reduced ? 1 : 0, spin: 0, ptr: new Vector2(9, 9), to: new Vector2(), over: 0, on: 0, lean: new Vector2() };
@@ -196,7 +215,7 @@ function start(elements, opts = {}) {
   function listen() {
     const { analyser, bins, rate } = S.mic;
     analyser.getByteFrequencyData(bins);
-    const u = 0.205 + U.uOff.value;
+    const u = 0.208 + U.uOff.value;
     const col = Math.floor((((u % 1) + 1) % 1) * SPEC_W);
     let steps = writeCol < 0 ? 1 : (col - writeCol + SPEC_W) % SPEC_W;
     if (steps > 60) steps = 1;
@@ -209,21 +228,7 @@ function start(elements, opts = {}) {
     writeCol = col; spec.needsUpdate = true;
   }
 
-  const v3 = new Vector3();
-  function placeLabels(v) {
-    if (!labels) return;
-    barGroup.updateMatrixWorld();
-    const mine = nodes.filter((n) => n.cluster === S.focus);
-    while (labels.children.length < mine.length) labels.append(document.createElement('span'));
-    [...labels.children].forEach((el, i) => {
-      const n = mine[i];
-      el.hidden = !n;
-      if (!n) return;
-      if (el.textContent !== n.name) el.textContent = n.name;
-      v3.set(...n.p).applyMatrix4(barGroup.matrixWorld).project(camera);
-      el.style.transform = `translate(${((v3.x * 0.5 + 0.5) * v.w).toFixed(1)}px,${((0.5 - v3.y * 0.5) * v.h).toFixed(1)}px) translate(${n.side > 0 ? '14px' : 'calc(-100% - 14px)'},-50%)`;
-    });
-  }
+  const zero = new Vector2();
 
   function draw(v, dt) {
     if (!v.pw || !v.ph) return;
@@ -231,43 +236,33 @@ function start(elements, opts = {}) {
     v.grow = Math.min(1, v.grow + dt / 1.5);
     v.on += (v.over - v.on) * k;
     v.ptr.lerp(v.to, Math.min(1, k * 1.6));
-    v.lean.lerp(v.over ? v.to : v3.set(0, 0, 0), k * 0.5);
+    v.lean.lerp(v.over ? v.to : zero, k * 0.5);
     if (!reduced) v.spin += dt * (c.spin || 0);
-    camera.aspect = v.w / v.h; camera.updateProjectionMatrix();
-    const halfW = HALF * camera.aspect;
+    const aspect = v.w / v.h;
     U.uGrow.value = v.grow < 1 ? 1 - (1 - v.grow) ** 3 : 1;
     U.uDark.value = c.dark ? 1 : S.dark;
-    U.uPtr.value.copy(v.ptr); U.uPtrOn.value = v.on; U.uAspect.value = camera.aspect;
+    U.uPtr.value.copy(v.ptr); U.uPtrOn.value = v.on; U.uAspect.value = aspect;
     renderer.setViewport(0, 0, v.pw, v.ph); renderer.setScissor(0, 0, v.pw, v.ph); renderer.setScissorTest(true);
     renderer.clear();
-    const sway = reduced ? 0 : Math.sin(S.time * 0.35) * 0.07;
-    if (v.kind === 'hero' || v.kind === 'accent') {
+    if (v.kind === 'hero') {
+      camera.aspect = aspect; camera.updateProjectionMatrix();
       const g = lattice.group;
-      g.scale.setScalar((Math.min(HALF, halfW) / 1.0) * c.scale * (v.kind === 'accent' ? 1.0 : 1));
-      g.position.set(0, (c.y || 0) * HALF, 0);
-      g.rotation.set(c.tilt - v.lean.y * 0.16, c.yaw + v.spin + v.lean.x * 0.28, 0.12);
-      lattice.balls.visible = lattice.rods.visible = v.kind === 'hero';
-      if (v.kind === 'hero') lattice.update(S.time, dt, { x: v.ptr.x, y: v.ptr.y, on: v.over }, camera, U.uGrow.value);
+      g.scale.setScalar(Math.min(HALF, HALF * aspect) * c.scale);
+      g.rotation.set(c.tilt - v.lean.y * 0.14, v.spin + v.lean.x * 0.24, 0);
+      lattice.update(S.time, dt, { x: v.ptr.x, y: v.ptr.y, on: v.over }, camera, U.uGrow.value);
       renderer.render(latScene, camera);
     } else {
       U.uForm.value = FORMATIONS.indexOf(v.kind);
-      U.uThick.value = c.thick * Math.sqrt(12000 / COUNT);
+      U.uThick.value = c.thick * (c.solid ? 1 : Math.sqrt(12000 / COUNT));
       U.uFloor.value = c.floor || 1;
-      const s = Math.min((halfW * 2) / c.fit[0], (HALF * 2) / c.fit[1]);
-      barGroup.scale.setScalar(s);
-      barGroup.position.set(0, (c.y || 0) * HALF, 0);
-      let yaw = c.yaw + v.spin + sway * (c.spin ? 0 : 1), tilt = c.tilt;
-      if (v.kind === 'network') {
-        const hub = hubs[S.focus];
-        let d = (-hub.az - S.yaw) % (Math.PI * 2);
-        if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2;
-        const q = reduced ? 1 : 1 - Math.exp(-dt * 4);
-        S.yaw += d * q; S.pitch += (hub.el - S.pitch) * q;
-        yaw += S.yaw; tilt += S.pitch;
-      }
-      barGroup.rotation.set(tilt - v.lean.y * 0.1, yaw + v.lean.x * 0.16, 0);
-      renderer.render(barScene, camera);
-      if (v.kind === 'network') placeLabels(v);
+      const reach = DIST_FLAT - c.front * Math.cos(c.tilt);
+      flat.fov = (Math.atan(((c.w || WIDTH * 1.012) / 2 / reach) / aspect) * 360) / Math.PI;
+      flat.aspect = aspect; flat.updateProjectionMatrix();
+      barGroup.position.set(0, c.y, 0);
+      // Only the face turns with the cursor; the charts stay square to the page.
+      const turn = v.kind === 'face' ? 1 : 0;
+      barGroup.rotation.set(c.tilt - turn * v.lean.y * 0.12, (c.yaw || 0) + turn * v.lean.x * 0.3, 0);
+      renderer.render(barScene, flat);
     }
     v.ctx.clearRect(0, 0, v.pw, v.ph);
     v.ctx.drawImage(gl, 0, gl.height - v.ph, v.pw, v.ph, 0, 0, v.pw, v.ph);
@@ -318,7 +313,8 @@ function start(elements, opts = {}) {
     setDark(d) { S.darkTo = d ? 1 : 0; touch(); },
     setClip(i) { S.mix.set(+(i === 0), +(i === 1), +(i === 2), 0); touch(); },
     setFraud(v) { S.fraud = v; touch(); },
-    setFocus(i) { S.focus = i; touch(); },
+    setFocus(i) { S.focus = Math.min(i, CLUSTERS.length - 1); touch(); },
+    setQuestion(i) { U.uPick.value = [0, 1, 2, 3, 4].map((k) => (EVIDENCE[i][k] ?? -9) + 1); touch(); },
     setMic(m) {
       S.mic = m; writeCol = -1;
       for (let i = 3; i < specData.length; i += 4) specData[i] = 0;
@@ -329,7 +325,6 @@ function start(elements, opts = {}) {
     still(kinds, seconds = 2.4) {
       S.manual = true; cancelAnimationFrame(raf); raf = 0;
       S.dark = S.darkTo; U.uMix.value.copy(S.mix); U.uFraud.value = S.fraud;
-      S.yaw = -hubs[S.focus].az; S.pitch = hubs[S.focus].el;
       views.forEach((v) => { v.grow = 1; });
       resize(); frame(seconds, kinds);
     },

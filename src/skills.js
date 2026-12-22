@@ -1,4 +1,4 @@
-// Skill groups exactly as listed in the CV. No proficiency scores.
+// Skill groups as listed in the CV: each entry becomes one node in the 3D strip.
 export const CLUSTERS = [
   { id: 'ml', tech: ['PyTorch', 'TensorFlow', 'Keras', 'Scikit-learn', 'XGBoost', 'LightGBM', 'CNNs', 'SVM', 'OpenCV', 'NLP'] },
   { id: 'audio', tech: ['Audio Deepfake Detection', 'Log-Mel', 'MFCC', 'EER', 'ROC-AUC', 'Model Calibration', 'Cross-Dataset Evaluation'] },

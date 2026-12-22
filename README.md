@@ -2,7 +2,7 @@
 
 ![Portfolio preview](assets/social-preview.jpg)
 
-A light-first 3D portfolio with a navy dark theme. The design direction is "Soft AI Elegance". All professional content comes from `assets/cv.pdf`.
+A light-first 3D portfolio with a navy dark theme. The design direction is "Soft AI Elegance". Profile, experience, education and skills come from `assets/cv.pdf`; project facts come from the project repositories.
 
 ## Run it
 
@@ -23,7 +23,8 @@ Then open http://localhost:8000.
 | Credly profile and badges | `data/credly.js` | reload |
 | CV | replace `assets/cv.pdf` and update the text in `index.html` | reload |
 | Behaviour or 3D | `src/` | `npm install` once, then `npm run build` |
-| Labels in the 3D skill network | `src/skills.js` | `npm run build` |
+| Number of nodes in the 3D skill strip | `src/skills.js` | `npm run build` |
+| Figures behind the 3D charts | `src/project-data.js` | `npm run build` |
 
 Never edit `js/` by hand: it is generated from `src/`.
 
@@ -40,7 +41,8 @@ data/credly.js        Public Credly data
 src/site.js           Navigation, theme, audio lab, dialogs, Credly, form, scroll motion
 src/scenes.js         3D renderer shared by every view, adaptive quality
 src/lattice.js        Hero object
-src/formations.js     Bar layouts for projects and skills
+src/formations.js     Bar layouts for projects and skills, built square to the page grid
+src/project-data.js   Real figures behind the STEG and RAG scenes, with their source
 src/lighting.js       Light and dark studio lighting
 src/spectrogram.js    Generated speech-like signal
 src/wave.js           2D waveform
@@ -52,6 +54,12 @@ donia.html            Redirect kept for old links
 ```
 
 Libraries: Three.js, GSAP ScrollTrigger, Lenis, Lucide icons. Fonts: Newsreader and Schibsted Grotesk (SIL Open Font License).
+
+## Design rules
+
+- Twelve columns. Project text sits in columns 1 to 5, its scene in 6 to 12, three facts below.
+- Six type sizes, `--t1` to `--t6`, defined at the top of `css/site.css`.
+- 3D scenes face the page squarely, and their front edge spans the full frame so labels underneath line up. Each one shows something about its project, and the caption says what is real and what is illustrative.
 
 ## How it degrades
 
