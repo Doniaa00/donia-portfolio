@@ -17,11 +17,15 @@ try:
             pg.wait_for_function('window.__stage', timeout=60000)
             for k in ['hero', 'terrain', 'meters', 'papers', 'shelves', 'face', 'skills']:
                 if k == 'terrain' and theme == 'light': continue  # that section is navy in both themes
-                pg.evaluate('k => __stage.still([k], 1.2)', k)
-                url = pg.evaluate("k => document.querySelector(`[data-view=${k}]`).toDataURL('image/png')", k)
-                im = Image.open(io.BytesIO(base64.b64decode(url.split(',')[1])))
-                f = OUT / f'{k}-{theme}.webp'; im.save(f, quality=78, method=5)
-                print(f.name, im.size, f.stat().st_size // 1024, 'KB')
+                setter, choices = {'terrain': ('setClip', 3), 'meters': ('setFraud', 2), 'papers': ('setQuestion', 3), 'skills': ('setFocus', 5)}.get(k, (None, 1))
+                for i in range(choices):  # one still per button, so the picture matches the text
+                    if setter: pg.evaluate('([f, i]) => __stage[f](i)', [setter, i])
+                    pg.evaluate('k => __stage.still([k], 1.2)', k)
+                    url = pg.evaluate("k => document.querySelector(`[data-view=${k}]`).toDataURL('image/png')", k)
+                    im = Image.open(io.BytesIO(base64.b64decode(url.split(',')[1])))
+                    f = OUT / f"{k}{i or ''}-{theme}.webp"; im.save(f, quality=78, method=5)
+                    print(f.name, im.size, f.stat().st_size // 1024, 'KB')
+                if setter: pg.evaluate('f => __stage[f](0)', setter)
             if theme == 'light':
                 pg.set_viewport_size({'width': 1200, 'height': 630})
                 pg.add_style_tag(content='''.top,.hero-text>:not(h1):not(p.og){display:none!important}.hero{min-height:630px!important;height:630px;padding:0 60px!important;}

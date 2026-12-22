@@ -238,10 +238,14 @@ form.addEventListener('input', (e) => {
 });
 
 /* 3D, loaded after the page is readable. Still images take over without WebGL. */
+const STILL_CHOICE = { terrain: 'clip', meters: 'fraud', papers: 'question', skills: 'cluster' };
 function setStills() {
   const theme = root.dataset.theme;
   $$('.view').forEach((v) => {
-    const name = v.dataset.view === 'terrain' ? 'terrain-dark' : `${v.dataset.view}-${theme}`;
+    // Views with buttons have one still per choice, so the picture always matches the text.
+    const kind = v.dataset.view, by = STILL_CHOICE[kind];
+    const i = by ? +($(`[data-${by}][aria-pressed="true"]`)?.dataset[by] ?? 0) : 0;
+    const name = `${kind}${i || ''}-${kind === 'terrain' ? 'dark' : theme}`;
     v.style.setProperty('--still', `url("${new URL(`assets/stills/${name}.webp`, document.baseURI)}")`);
   });
 }
@@ -251,6 +255,7 @@ function fallback() {
   root.classList.add('no-3d');
   mic.hidden = true;
   setStills();
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-clip],[data-fraud],[data-question],[data-cluster]')) setStills(); });
 }
 function hasWebGL() {
   if (params.has('no3d')) return false;
