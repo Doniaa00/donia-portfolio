@@ -1,62 +1,61 @@
-# Donia Mabrouk — AI & Software Engineering Portfolio
+# Donia Mabrouk, AI Engineer: portfolio
 
-A responsive, dependency-free portfolio showcasing applied machine learning, cybersecurity, software engineering, professional experience and certifications. Content is updated from the supplied December 2026 CV; previous projects and credential links remain available.
+![Portfolio preview](assets/social-preview.jpg)
 
-## Features
-- Responsive layout, mobile navigation, project filtering and active navigation state.
-- Eight projects, professional experience, technical skills, education and certifications.
-- Downloadable résumé, GitHub and LinkedIn links, reading progress and back-to-top navigation.
-- Accessible form labels, native input validation, keyboard controls and reduced-motion support.
-- Two contact workflows: static email draft and PHP server-side validation with sticky values and escaped output. Neither workflow claims to send email automatically.
+A 3D portfolio in which one set of 12,000 metal bars re-forms into each project's subject: a sphere wrapped in a voice spectrogram, a spectrogram landscape, a customer field with its rare fraud cases lit, a pharmacy stock wall, a face relief and a skill network.
 
-## Run locally
+All professional content comes from `assets/cv.pdf`.
 
-Static version (Python 3):
+## Run it
+
+The built files are committed, so there is nothing to install. Open `index.html`, or serve the folder (needed for the microphone in some browsers):
 
 ```bash
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/index.html. The static form uses your email application to prepare a message; you must send it yourself. If JavaScript or an email handler is unavailable, use the direct email link.
+Then open http://localhost:8000.
 
-PHP version (PHP 8+):
+## Change it
 
-```bash
-php -S localhost:8000
-```
+| To change | Edit | Then |
+| --- | --- | --- |
+| Text, links, projects | `index.html` | reload |
+| Colours, type, layout | `css/site.css` | reload |
+| Your CV | replace `assets/cv.pdf`, then update the text in `index.html` | reload |
+| Behaviour or 3D scenes | `src/` | `npm install` once, then `npm run build` |
+| Skill labels in the 3D network | `src/skills.js` | `npm run build` |
 
-Open http://localhost:8000/portfolio.php. PHP validates POST requests, retains entered values after errors and provides a link to open an email draft on success. No database, SMTP server or storage is configured. To implement direct delivery, configure a secure backend and anti-abuse protections separately.
-
-## Publish on GitHub Pages
-
-Create an empty public repository named `donia-portfolio` in the `Doniaa00` GitHub account. From this directory:
-
-```bash
-git init
-git add .
-git commit -m "Redesign AI engineering portfolio"
-git branch -M main
-git remote add origin https://github.com/Doniaa00/donia-portfolio.git
-git push -u origin main
-```
-
-In the repository, open **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then select **main / (root)** and Save. The expected URL is `https://doniaa00.github.io/donia-portfolio/` after successful deployment. GitHub Pages serves `index.html` and does not execute PHP. `portfolio.php` is for a PHP-capable local or hosted server only.
+Never edit `js/` by hand: it is generated from `src/`.
 
 ## Structure
 
 ```text
-index.html       Static portfolio / GitHub Pages entry point
-portfolio.php    PHP-enabled portfolio and validation
-styles.css       Shared responsive design
-interaction.js   Navigation, filters, static form and scroll interactions
-donia.html       Compatibility redirect to index.html
-assets/          Original images and supplied CV
+index.html            All content, readable without JavaScript
+css/site.css          Design tokens and layout
+src/site.js           Navigation, filter, dialogs, contact form, microphone
+src/scenes.js         3D stage: shaders, lighting, scene poses, adaptive quality
+src/formations.js     Where each bar goes in each scene
+src/spectrogram.js    Generated speech-like signal
+src/wave.js           2D waveform
+src/skills.js         Skill groups from the CV
+js/                   Built bundles
+assets/               CV, portrait, font, still images
+tools/capture.py      Re-renders the still images and social preview
+donia.html            Redirect kept for old links
 ```
 
-## Maintenance and privacy
+Libraries: Three.js, GSAP ScrollTrigger, Lenis, Lucide icons, Mona Sans (SIL Open Font License).
 
-Update both HTML and PHP pages when changing content. Review all CV metrics, project links and certification statuses before publishing. The supplied CV contains personal contact information, and the original portrait is included; obtain Donia's approval before making these publicly accessible. The site does not store or automatically transmit form data. The email client may retain drafts.
+## How it degrades
 
-## Author
+- No WebGL: pre-rendered stills replace the scenes. Preview with `index.html?no3d`.
+- Reduced motion: no smooth scroll, tilt or continuous animation.
+- Slow devices: resolution drops first, then the scene only redraws when something changes.
+- Phones: 5,200 bars instead of 12,000.
 
-Donia Mabrouk — [GitHub](https://github.com/Doniaa00) · [LinkedIn](https://www.linkedin.com/in/donia-mabrouk-19030932a/)
+The microphone starts only after a click. Audio is analysed in the browser and is never recorded or sent.
+
+## Publish on GitHub Pages
+
+Repository **Settings → Pages → Deploy from a branch → `main` / root**. The address is https://doniaa00.github.io/donia-portfolio/.

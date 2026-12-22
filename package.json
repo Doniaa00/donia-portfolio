@@ -1,0 +1,19 @@
+{
+  "name": "donia-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfolio of Donia Mabrouk, AI Engineer",
+  "scripts": {
+    "build": "esbuild src/site.js src/scenes.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outdir=js",
+    "watch": "npm run build -- --watch",
+    "start": "npx --yes http-server -p 8000 -c-1 ."
+  },
+  "devDependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "lucide-static": "^1.95.0",
+    "three": "^0.188.0"
+  }
+}

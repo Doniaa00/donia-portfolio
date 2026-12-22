@@ -1,139 +1,366 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Donia Mabrouk — software engineering student focused on applied AI, machine learning and cybersecurity."><title>Donia Mabrouk | AI & Software Engineering</title><link rel="stylesheet" href="styles.css"><script src="interaction.js" defer></script></head><body id="top"><a class="skip" href="#main">Skip to content</a><div id="progress"></div><header><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#top"><span class="monogram">DM</span> Donia Mabrouk</a><button id="menu" aria-expanded="false" aria-controls="navlinks" type="button">Menu</button><div id="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><a class="navcv" href="assets/Donia_Mabrouk_CV.pdf" download>Download CV ↗</a></nav></header><main id="main" class="wrap"><section id="about" class="hero"><div><div class="eyebrow"><span class="dot"></span> AVAILABLE FEBRUARY 2027 · PFE / JUNIOR AI ROLE</div><h1>Engineering AI<br>for <em>real-world trust.</em></h1><p class="intro">I'm Donia Mabrouk, a final-year Software Engineering student building reliable machine learning systems at the intersection of AI and cybersecurity.</p><div class="actions"><a class="primary" href="#projects">Explore my work ↓</a><a class="secondary" href="assets/Donia_Mabrouk_CV.pdf" download>Download résumé ↗</a></div><div class="social"><a href="https://github.com/Doniaa00">GitHub ↗</a><a href="https://www.linkedin.com/in/donia-mabrouk-19030932a/">LinkedIn ↗</a><span>Ben Arous, Tunisia</span></div></div><aside class="profile"><img src="assets/doudou.jpeg" alt="Donia Mabrouk"><div><span class="eyebrow">PROFILE / 01</span><h2>Donia Mabrouk</h2><p>Applied AI · Software Engineering</p><p class="muted">MUST University · Class of 2027</p></div></aside></section><div class="stats"><div><strong>3.82<span>/4</span></strong><small>GPA · Top of class</small></div><div><strong>0.86</strong><small>Fraud model ROC-AUC</small></div><div><strong>~700</strong><small>Deepfake project tests</small></div><div><strong>8,200+</strong><small>Enterprise guide files</small></div></div><section id="projects"><div class="sectionhead"><div><span class="eyebrow">01 / SELECTED WORK</span><h2>From research to implementation.</h2></div><p>Applied AI, secure systems and engineering projects.</p></div><div class="filters" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All projects</button><button data-filter="ai" aria-pressed="false">AI / ML</button><button data-filter="security" aria-pressed="false">Security</button><button data-filter="software" aria-pressed="false">Software</button></div><div class="project-grid"><article class="project" data-kind="ai security"><div class="project-top"><span>AI · Security</span><span>01</span></div><h3>Audio deepfake detection</h3><small>Team lead · Sep 2026–present</small><p>Classifies voice recordings as authentic, synthetic or uncertain. CNN on log-Mel spectrograms against an MFCC + SVM baseline; calibrated risk scoring and cross-dataset evaluation.</p><div class="metric">~700 automated tests</div><p class="tech">Python | PyTorch | Scikit-learn | W&B</p><a class="link" href="https://github.com/kahlanzzi/voice-spoofing-detection" target="_blank" rel="noopener">View repository ↗</a></article><article class="project" data-kind="ai security"><div class="project-top"><span>AI · Fraud</span><span>02</span></div><h3>STEG customer fraud detection</h3><small>2026</small><p>Benchmarked four models on 135,000+ utility clients with leak-safe client-level features; deployed a Streamlit dashboard.</p><div class="metric">0.86 ROC-AUC</div><p class="tech">Python | LightGBM | Pandas | Streamlit</p><a class="link" href="https://github.com/Doniaa00/steg-fraud-detection" target="_blank" rel="noopener">View repository ↗</a></article><article class="project" data-kind="ai software"><div class="project-top"><span>AI · Forecasting</span><span>03</span></div><h3>PharmaSmart</h3><small>2026</small><p>Demand forecasting and expiry-risk models served through Flask and MySQL, with CI/CD retraining.</p><div class="metric">80%+ forecast accuracy</div><p class="tech">TensorFlow | Flask | MySQL | GitHub Actions</p><span class="muted">Academic project</span></article><article class="project" data-kind="ai security"><div class="project-top"><span>AI · Healthcare</span><span>04</span></div><h3>Patient recognition & secure data</h3><small>2025</small><p>Real-time facial recognition with encrypted, role-based patient data behind a Flask API.</p><div class="metric">70% faster record retrieval</div><p class="tech">OpenCV | Flask | MySQL</p><span class="muted">Academic project</span></article><article class="project legacy" data-kind="software">
-<h3>Library Management System</h3>
-<img alt="Library Management System GUI" loading="lazy" src="assets/Library.PNG"/>
-<p><strong>Java | GUI | Library Management</strong></p>
-<p>
-        A Java-based library management system featuring a graphical user interface (GUI) 
-        for managing books, members, and borrowing transactions. The system includes search, 
-        add, update, and delete functionalities for library records.
-    </p>
-<p><strong>Key Learning Outcomes:</strong> GUI development in Java, object-oriented programming, 
-        data management, and user-friendly interface design.</p>
-<a class="link" href="https://github.com/Doniaa00/LibraryManagementSystem" rel="noopener" target="_blank">
-        View GitHub Repository →
-    </a>
-</article><article class="project legacy" data-kind="software">
-<h3>StaySmart Hotel Reservation System</h3>
-<img alt="StaySmart Database Design" loading="lazy" src="assets/HubaStyle.PNG"/>
-<img alt="StaySmart Database Design" loading="lazy" src="assets/HotelReservation.PNG"/>
-<p><strong>MySQL | ER Diagram | Relational Design</strong></p>
-<p>
-            A database-driven hotel reservation system designed with a strong
-            focus on normalization, data integrity, and real-world business logic.
-        </p>
-<p><strong>Key Learning Outcomes:</strong> ER modeling, relational constraints,
-            SQL-based data management.</p>
-<a class="link" href="https://github.com/Doniaa00/StaySmartReservationSystem" rel="noopener" target="_blank">
-            View GitHub Repository →
-        </a>
-</article><article class="project legacy" data-kind="software">
-<h3>Secure Quiz Application</h3>
-<p><strong>Java | Spring Boot | Security Principles</strong></p>
-<p>
-            A secure backend quiz application implementing authentication,
-            authorization, and role-based access control using Spring Boot.
-        </p>
-<p><strong>Key Learning Outcomes:</strong> Secure application design,
-            backend validation, REST principles.</p>
-<a class="link" href="https://github.com/Doniaa00/secure-quiz-app" rel="noopener" target="_blank">
-            View GitHub Repository →
-        </a>
-</article><article class="project legacy" data-kind="ai">
-<h3>Accelerated Network SoC – CNN Contributions</h3>
-<p><strong>Python | Deep Learning | CNNs</strong></p>
-<p>
-            Contributions to a collaborative deep learning project focused on
-            CNN training workflows, dataset preprocessing, and performance evaluation.
-        </p>
-<p><strong>Key Learning Outcomes:</strong> Model training pipelines,
-            experimental evaluation, teamwork.</p>
-<a class="link" href="https://github.com/Doniaa00/accelerated_network_SoC-Contributions" rel="noopener" target="_blank">
-            View GitHub Repository →
-        </a>
-</article></div></section><section id="experience"><div class="sectionhead"><div><span class="eyebrow">02 / EXPERIENCE</span><h2>Building in industry.</h2></div></div><div class="experience"><article><span class="eyebrow">JUN – AUG 2026</span><h3>AI Intern <span> / VERMEG</span></h3><p>DocuMind — deterministic matching and merge pipeline for an AI-assisted enterprise documentation platform.</p><ul><li>Developed PDF/ZIP exports and an in-app guide panel with WYSIWYG style preservation.</li><li>Fixed two production bugs involving PDF ordering and older records.</li></ul></article><article><span class="eyebrow">JUN – JUL 2025</span><h3>IT & Systems Intern <span> / STUDI International</span></h3><p>Deployed production network infrastructure and Active Directory for 50+ users, with Windows Server 2019, VMware ESXi / Hyper-V and a pfSense DMZ.</p></article></div></section><section id="skills"><div class="sectionhead"><div><span class="eyebrow">03 / TECHNICAL TOOLKIT</span><h2>Skills across the stack.</h2></div></div><div class="skill-grid"><article><h3>Machine learning</h3><p>PyTorch · TensorFlow · Keras · Scikit-learn · XGBoost · LightGBM · CNNs · SVM · OpenCV · NLP</p></article><article><h3>Audio & evaluation</h3><p>Log-Mel · MFCC · EER · ROC-AUC · Calibration · Cross-dataset evaluation</p></article><article><h3>Security & infrastructure</h3><p>pfSense · DMZ · VLANs · Active Directory · Network security · Fraud detection</p></article><article><h3>MLOps & cloud</h3><p>Weights & Biases · Colab · pytest · Git · GitHub Actions · Linux · AWS S3 / Lambda</p></article><article><h3>Data & backend</h3><p>Python · Pandas · NumPy · SQL · MySQL · SQLite · ETL · Flask · REST · Java · Spring Boot · PHP · C</p></article><article><h3>Software & collaboration</h3><p>HTML · CSS · JavaScript · ER modeling · VS Code · Figma · Leadership · Communication</p></article></div></section><section id="education"><div class="sectionhead"><div><span class="eyebrow">04 / EDUCATION</span><h2>Academic foundation.</h2></div></div><div class="experience"><article><span class="eyebrow">SEP 2024 – JUN 2027 (EXPECTED)</span><h3>Bachelor’s in Software Engineering</h3><p><a href="https://mustuniversity.tn/">MUST University ↗</a> · GPA 3.82/4.00 · Top of class</p><p>Machine Learning, AI, Computer Vision, Network Security, AWS Cloud Computing.</p></article><article><span class="eyebrow">2024</span><h3>Baccalaureate in Experimental Sciences</h3><p>Lycée Mourouj 1 · 12.07/20</p></article></div></section><section id="achievements"><div class="sectionhead"><div><span class="eyebrow">05 / CONTINUOUS LEARNING</span><h2>Certifications & achievements.</h2></div></div><div class="skill-grid"><article><h3>IBM AI Engineering</h3><p>Professional Certificate · In progress (6/13 courses)</p><p>Advanced Deep Learning Specialist badge</p></article><article><h3>Deep Learning Foundations</h3><p>NVIDIA · 2026</p></article><article><h3>AWS Machine Learning Foundations</h3><p>AWS · 2026</p></article><article><h3>Computer Vision</h3><p>IBM / Coursera · 2025</p></article><article><h3>Google IT Support</h3><p>Professional Certificate · 2025</p></article><article><h3>Dean’s List Honors</h3><p>2024–2025 · Academic excellence</p><p>University social activities participation · 2024</p></article></div><details><summary>Additional credentials and verification links</summary><ul class="certlist"><li><a href="https://www.coursera.org/account/accomplishments/verify/L1TGUDVDTFZ8" target="_blank" rel="noopener">Python for Data Science, AI &amp; Development ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/7ZIE91RMUU3N" target="_blank" rel="noopener">Crash Course on Python ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/B8WS9SMONGY8" target="_blank" rel="noopener">C for Everyone: Programming Fundamentals ↗</a></li><li><a href="https://www.credly.com/badges/a6498898-dd9f-4447-81a7-ff4da4fea1f3/public_url" target="_blank" rel="noopener">Java Programming ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/419D5S31AZJV" target="_blank" rel="noopener">Introduction to Relational Databases (RDBMS) ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/BA5CXR8J7EA3" target="_blank" rel="noopener">SQL: A Practical Introduction for Querying Databases ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/2HNVFKOTURF3" target="_blank" rel="noopener">Introduction to TCP/IP ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/KIAF1L037LXY" target="_blank" rel="noopener">Google IT Support Specialization ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/73W6K88QS845" target="_blank" rel="noopener">Leading People and Teams Specialization ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/FOVILHJVB34I" target="_blank" rel="noopener">Google Project Management Professional Certificate ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/5BU2VU65QRJZ" target="_blank" rel="noopener">Introduction to Psychology ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/6NGRMQRQ96OZ" target="_blank" rel="noopener">Mental Health Care Fundamentals Specialization ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/CZVJSYJXFRT8" target="_blank" rel="noopener">The Science of Well-Being ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/verify/UHW5AO7BRE99" target="_blank" rel="noopener">Positive Psychiatry and Mental Health ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/96I7NK15GSST" target="_blank" rel="noopener">Professional Skills for the Workplace Specialization ↗</a></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/8A132XOEK85F" target="_blank" rel="noopener">Psychology of Anxiety, Mood, Substance Use, and Addictive Behaviors Specialization ↗</a></li></ul></details></section><section id="contact" class="contact"><span class="eyebrow">06 / GET IN TOUCH</span><h2>Let's build something meaningful.</h2><p>Open to PFE internships and junior AI/ML opportunities from February 2027.</p><div class="actions"><a class="primary" href="mailto:donia.mabrouk@outlook.com">Email me ↗</a><a class="secondary" href="https://www.linkedin.com/in/donia-mabrouk-19030932a/">Connect on LinkedIn ↗</a></div><p>Arabic (native) · English and French (fluent) · Italian (basic)</p></section><section id="request-services"><div class="sectionhead"><div><span class="eyebrow">07 / COLLABORATION</span><h2>Request a service.</h2></div><p>Tell me about your project or opportunity.</p></div><p id="form-note">Prepare a message in your email application. Nothing is sent automatically.</p><noscript><p>JavaScript is disabled. <a href="mailto:donia.mabrouk@outlook.com">Email Donia directly</a>.</p></noscript><form action="portfolio.php#request-services" data-mode="static" hidden="" id="service-form" method="post">
-<!-- Fieldset 1: Personal Information -->
-<fieldset>
-<legend>Your Information</legend>
-<div>
-<label for="full-name">Full Name:</label>
-<input id="full-name" maxlength="200" name="full_name" placeholder="Enter your full name" required="" type="text"/>
-</div>
-<div>
-<label for="email">Email Address:</label>
-<input id="email" maxlength="200" name="email" placeholder="example@email.com" required="" type="email"/>
-</div>
-<div>
-<label for="phone">Phone Number:</label>
-<input id="phone" maxlength="200" name="phone" placeholder="+xxx XX XXX XXX" type="tel"/>
-</div>
-<div>
-<label for="company">Company (Optional):</label>
-<input id="company" maxlength="200" name="company" placeholder="Your company name" type="text"/>
-</div>
-</fieldset>
-<!-- Fieldset 2: Project Details -->
-<fieldset>
-<legend>Project Details</legend>
-<div>
-<label for="service-type">Type of Service Needed:</label>
-<select id="service-type" name="service_type" required="">
-<option disabled="" selected="" value="">Select a service type</option>
-<optgroup label="Development Services">
-<option value="web-dev">Web Application Development</option>
-<option value="database">Database Design &amp; Implementation</option>
-<option value="desktop">Desktop Software Development</option>
-<option value="mobile">Mobile App Development</option>
-</optgroup>
-<optgroup label="AI &amp; Data Services">
-<option value="ml-model">Machine Learning Model Development</option>
-<option value="data-analysis">Data Analysis &amp; Visualization</option>
-<option value="ai-integration">AI Integration into Existing Systems</option>
-</optgroup>
-<optgroup label="Consultation &amp; Other">
-<option value="consultation">Technical Consultation</option>
-<option value="code-review">Code Review &amp; Optimization</option>
-<option value="other">Other Service</option>
-</optgroup>
-</select>
-</div>
-<div>
-<label for="timeline">Preferred Timeline:</label>
-<select id="timeline" name="timeline" required="">
-<option disabled="" selected="" value="">Select your timeline</option>
-<option value="urgent">Urgent (Within 2 weeks)</option>
-<option value="1-month">1 Month</option>
-<option value="1-3-months">1-3 Months</option>
-<option value="3-6-months">3-6 Months</option>
-<option value="flexible">Flexible / No specific deadline</option>
-</select>
-</div>
-<div>
-<label for="budget">Project Budget Range:</label>
-<select id="budget" name="budget">
-<option selected="" value="">Select a budget range</option>
-<option value="under-500">Under $500</option>
-<option value="500-2000">$500 - $2,000</option>
-<option value="2000-5000">$2,000 - $5,000</option>
-<option value="5000-plus">$5,000+</option>
-<option value="negotiable">To be negotiated</option>
-</select>
-</div>
-<div>
-<label for="project-desc">Project Description:</label>
-<textarea id="project-desc" maxlength="2000" name="project_description" placeholder="Please describe your project in detail, including:
-- Project goals and objectives
-- Target audience/users
-- Specific features/functionality needed
-- Any existing technologies or platforms you're using
-- Technical constraints or requirements" required="" rows="6"></textarea>
-</div>
-<div>
-<label for="additional-info">Additional Information:</label>
-<textarea id="additional-info" maxlength="2000" name="additional_info" placeholder="Any other details, constraints, deadlines, or special requests..." rows="4"></textarea>
-</div>
-</fieldset>
-<!-- Submit Button -->
-<div>
-<button type="submit">Prepare email draft</button>
-</div>
-</form><div id="form-status" role="status" aria-live="polite"></div></section></main><footer class="wrap footer"><span>© <span id="year">2026</span> Donia Mabrouk</span><a href="#top">Back to top ↑</a></footer><button id="backtop" hidden aria-label="Back to top">↑</button></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donia Mabrouk | AI Engineer, Machine Learning and Cybersecurity</title>
+<meta name="description" content="Donia Mabrouk, AI Engineer in Tunisia. Machine learning, deep learning and AI for cybersecurity. Available from mid-January 2027 for a PFE internship or junior AI/ML Engineer role.">
+<meta name="author" content="Donia Mabrouk">
+<meta name="theme-color" content="#0f1118">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://doniaa00.github.io/donia-portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://doniaa00.github.io/donia-portfolio/">
+<meta property="og:title" content="Donia Mabrouk, AI Engineer">
+<meta property="og:description" content="Engineering Intelligence. Securing the Future. Machine learning, deep learning and AI for cybersecurity.">
+<meta property="og:image" content="https://doniaa00.github.io/donia-portfolio/assets/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A metallic sphere covered in a voice spectrogram, next to the name Donia Mabrouk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Donia Mabrouk","jobTitle":"AI Engineer","url":"https://doniaa00.github.io/donia-portfolio/","email":"mailto:donia.mabrouk@outlook.com","address":{"@type":"PostalAddress","addressCountry":"TN"},"affiliation":{"@type":"CollegeOrUniversity","name":"MUST University"},"sameAs":["https://github.com/Doniaa00","https://www.linkedin.com/in/donia-mabrouk-19030932a/"],"knowsAbout":["Machine Learning","Deep Learning","Cybersecurity","Fraud Detection","Audio Deepfake Detection"]}
+</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true"><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+<symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" /> <path d="M16.95 16.95A7 7 0 0 1 5 12v-2" /> <path d="M18.89 13.23A7 7 0 0 0 19 12v-2" /> <path d="m2 2 20 20" /> <path d="M9 9v3a3 3 0 0 0 5.12 2.12" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#home">Donia Mabrouk</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#work">Projects</a><a href="#journey">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="home" data-scene="sphere">
+    <div class="hero-text">
+      <h1><span>Engineering Intelligence.</span> <span>Securing the Future.</span></h1>
+      <p class="role"><strong>Donia Mabrouk, AI Engineer</strong><br>Machine Learning | Deep Learning | AI for Cybersecurity</p>
+      <p class="lede">I build intelligent systems at the intersection of AI, machine learning, and cybersecurity — turning complex challenges into reliable engineering solutions.</p>
+      <div class="actions">
+        <a class="btn" href="#work">Explore my work</a>
+        <a class="btn ghost" href="assets/cv.pdf" download="Donia_Mabrouk_CV.pdf">Download my CV <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        <a class="text-link" href="https://github.com/Doniaa00" target="_blank" rel="noopener">GitHub</a>
+        <a class="text-link" href="https://www.linkedin.com/in/donia-mabrouk-19030932a/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <p><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Tunisia. Available from mid-January 2027 for a PFE internship or a junior AI/ML Engineer role.</p>
+      <div class="listen" hidden>
+        <button class="btn ghost" id="mic" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Speak to the sphere</span></button>
+        <p id="mic-note" role="status">Its surface is a voice spectrogram. Try yours; audio stays in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile wrap" id="about" data-scene="calm" aria-labelledby="about-title">
+    <img src="assets/doudou.jpeg" width="848" height="1264" alt="Portrait of Donia Mabrouk" data-tilt>
+    <div>
+      <h2 id="about-title">Machine learning that holds up when someone is trying to fool it</h2>
+      <p>I’m a final-year Software Engineering student at MUST University in Tunisia, top of my class with a GPA of 3.82/4.00. I build end-to-end ML systems where AI meets cybersecurity.</p>
+      <p>I lead a four-person team detecting synthetic voices for fraud prevention. Before that I shipped features on an AI-assisted documentation platform at VERMEG and deployed a fraud-detection model for utility customers.</p>
+      <dl class="facts wide">
+        <div><dt>GPA, top of class</dt><dd>3.82<small>/4.00</small></dd></div>
+        <div><dt>Automated tests on the voice project</dt><dd>1,900+</dd></div>
+        <div><dt>ROC-AUC on STEG fraud</dt><dd>0.86</dd></div>
+        <div><dt>Files in the guide I worked on at VERMEG</dt><dd>8,200+</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap work-head" data-scene="calm">
+      <h2 id="work-title">Projects</h2>
+      <p>Each project rearranges the same pieces of metal into its own data.</p>
+      <div class="seg js-only" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="ai" aria-pressed="false">AI and ML</button>
+        <button type="button" data-filter="security" aria-pressed="false">Security and fraud</button>
+        <button type="button" data-filter="software" aria-pressed="false">Backend and APIs</button>
+      </div>
+      <p id="filter-status" class="sr" role="status"></p>
+    </div>
+      <article class="stage left" id="audio" data-scene="terrain" data-kind="ai security" aria-labelledby="audio-title">
+        <div class="stage-window" aria-hidden="true"></div>
+        <div class="panel" data-tilt>
+          <h3 id="audio-title">Audio deepfake detection</h3>
+          <p class="meta">Team lead of four people. September 2026 to present</p>
+          <p>A system that tells whether a voice recording is authentic, synthetic or uncertain, and returns a confidence score and a risk level. Built for fraud prevention.</p>
+          <div class="console js-only" role="group" aria-label="Signal illustration">
+            <div class="seg" role="group" aria-label="Choose a sample signal">
+              <button type="button" data-clip="0" aria-pressed="true">Natural</button>
+              <button type="button" data-clip="1" aria-pressed="false">Synthetic</button>
+              <button type="button" data-clip="2" aria-pressed="false">Ambiguous</button>
+            </div>
+            <canvas id="wave" width="840" height="150" aria-hidden="true"></canvas>
+            <div class="band" aria-hidden="true"><span>Authentic</span><span>Uncertain</span><span>Synthetic</span><i id="band-mark"></i></div>
+            <p id="verdict" class="verdict" role="status">Authentic: the harmonics drift like a real voice.</p>
+            <p class="fine">Illustration with generated signals, not the model’s output.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Automated tests in CI</dt><dd>1,900+</dd></div>
+            <div><dt>Logged design decisions</dt><dd>75</dd></div>
+          </dl>
+          <div class="split">
+            <div><h4>Done</h4><p>CNN on log-Mel spectrograms, MFCC + SVM baseline, calibrated risk policy, preregistered frozen evaluation protocol.</p></div>
+            <div><h4>In progress</h4><p>Version 2 with CRNN and AASIST models and data augmentation.</p></div>
+          </div>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>Scikit-learn</li><li>Weights &amp; Biases</li><li>Google Colab</li></ul>
+          <div class="actions">
+            <button class="btn" type="button" data-open="audio-detail">Open project details</button>
+            <a class="btn ghost" href="https://github.com/kahlanzzi/voice-spoofing-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="stage right" id="steg" data-scene="customers" data-kind="ai security" aria-labelledby="steg-title">
+        <div class="stage-window" aria-hidden="true"></div>
+        <div class="panel" data-tilt>
+          <h3 id="steg-title">STEG customer fraud detection</h3>
+          <p class="meta">2026</p>
+          <p>Which utility customers are likely to be committing fraud? Four models benchmarked on 135,000+ real utility clients, using leak-safe features built from raw invoice history.</p>
+          <dl class="facts">
+            <div><dt>ROC-AUC on a locked test set</dt><dd>0.86</dd></div>
+            <div><dt>Real utility clients</dt><dd>135,000+</dd></div>
+          </dl>
+          <div class="trap">
+            <h4>The accuracy trap</h4>
+            <div class="bar"><span>Naive baseline</span><i style="--v:94%"></i><b>94%</b></div>
+            <div class="bar model"><span>Model</span><i style="--v:91%"></i><b>91%</b></div>
+            <p>Because fraud is rare, doing nothing scores 94% accuracy and catches no one. That is why the project is judged on ROC-AUC.</p>
+            <div class="seg js-only" role="group" aria-label="Change the 3D view">
+              <button type="button" data-fraud="1" aria-pressed="true">Show the fraud cases</button>
+              <button type="button" data-fraud="0" aria-pressed="false">See what the baseline sees</button>
+            </div>
+            <p class="fine">In the 3D view, about 6% of bars are lit: the minority share implied by that 94% baseline. Positions are illustrative.</p>
+          </div>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>LightGBM</li><li>Streamlit</li></ul>
+          <div class="actions">
+            <button class="btn" type="button" data-open="steg-detail">Open project details</button>
+            <a class="btn ghost" href="https://github.com/Doniaa00/steg-fraud-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article class="stage left" id="pharmasmart" data-scene="shelves" data-kind="ai software" aria-labelledby="pharmasmart-title">
+        <div class="stage-window" aria-hidden="true"></div>
+        <div class="panel" data-tilt>
+          <h3 id="pharmasmart-title">PharmaSmart</h3>
+          <p class="meta">AI pharmacy stock management. 2026</p>
+          <p>Two TensorFlow models help a pharmacy order the right stock: one forecasts demand, the other flags products at risk of expiring.</p>
+          <dl class="facts">
+            <div><dt>Forecast accuracy</dt><dd>80%+</dd></div>
+          </dl>
+          <p>The models are served through a Flask REST API backed by MySQL, and GitHub Actions retrains them through CI/CD.</p>
+          <p class="fine">In the 3D view, lit packs stand for expiry risk. The layout is illustrative.</p>
+          <ul class="tags" aria-label="Technologies"><li>TensorFlow</li><li>Flask REST API</li><li>MySQL</li><li>GitHub Actions</li></ul>
+          <div class="actions">
+            <button class="btn" type="button" data-open="pharmasmart-detail">Open project details</button>
+            
+          </div>
+        </div>
+      </article>
+      <article class="stage right" id="patient" data-scene="face" data-kind="ai security software" aria-labelledby="patient-title">
+        <div class="stage-window" aria-hidden="true"></div>
+        <div class="panel" data-tilt>
+          <h3 id="patient-title">Patient recognition and secure data system</h3>
+          <p class="meta">2025</p>
+          <p>Real-time facial recognition that brings up the right patient record, with the data kept in an encrypted, role-based database.</p>
+          <div class="trap">
+            <h4>Time to retrieve a record</h4>
+            <div class="bar"><span>Before</span><i style="--v:100%"></i><b>15 s</b></div>
+            <div class="bar model"><span>After</span><i style="--v:30%"></i><b>4.5 s</b></div>
+            <p>70% faster, with MySQL behind a Flask API.</p>
+          </div>
+          <ul class="tags" aria-label="Technologies"><li>OpenCV</li><li>Flask</li><li>MySQL</li></ul>
+          <div class="actions">
+            <button class="btn" type="button" data-open="patient-detail">Open project details</button>
+            
+          </div>
+        </div>
+      </article>
+  </section>
+
+  <section class="wrap" id="journey" data-scene="calm" aria-labelledby="journey-title">
+    <h2 id="journey-title">Experience</h2>
+    <div class="timeline">
+      <div class="tl-axis" aria-hidden="true"><span style="--s:0">Sep 2024</span><span style="--s:4">2025</span><span style="--s:16">2026</span><span style="--s:28">2027</span></div>
+      <ol><li><a href="#education"><span class="tl-label">Bachelor’s in Software Engineering</span><span class="tl-when">Sep 2024 – Jun 2027</span><span class="tl-track"><i class="edu" style="--s:0;--l:34"></i></span></a></li><li><a href="#studi"><span class="tl-label">STUDI International, IT &amp; Systems Intern</span><span class="tl-when">Jun – Jul 2025</span><span class="tl-track"><i class="job" style="--s:9;--l:2"></i></span></a></li><li><a href="#patient"><span class="tl-label">Patient recognition system</span><span class="tl-when">2025</span><span class="tl-track"><i class="proj year" style="--s:4;--l:12"></i></span></a></li><li><a href="#certifications"><span class="tl-label">Computer Vision, Google IT Support</span><span class="tl-when">2025</span><span class="tl-track"><i class="cert year" style="--s:4;--l:12"></i></span></a></li><li><a href="#vermeg"><span class="tl-label">VERMEG, AI Intern</span><span class="tl-when">Jun – Aug 2026</span><span class="tl-track"><i class="job" style="--s:21;--l:3"></i></span></a></li><li><a href="#steg"><span class="tl-label">STEG fraud detection, PharmaSmart</span><span class="tl-when">2026</span><span class="tl-track"><i class="proj year" style="--s:16;--l:12"></i></span></a></li><li><a href="#certifications"><span class="tl-label">NVIDIA and AWS certificates</span><span class="tl-when">2026</span><span class="tl-track"><i class="cert year" style="--s:16;--l:12"></i></span></a></li><li><a href="#audio"><span class="tl-label">Audio deepfake detection, Team Lead</span><span class="tl-when">Sep 2026 – present</span><span class="tl-track"><i class="proj open" style="--s:24;--l:4"></i></span></a></li></ol>
+      <div class="tl-marks" aria-hidden="true"><i style="--s:28.5"></i></div>
+      <p class="tl-key"><span class="k job">Internship</span><span class="k proj">Project</span><span class="k edu">Degree</span><span class="k cert">Certificate</span><span class="k avail">Available, mid-January 2027</span></p>
+      <p class="fine">Outlined bars mark work dated by year only. Select a row to jump to it.</p>
+    </div>
+    <article class="job" id="vermeg" tabindex="-1">
+      <header><h3>AI Intern, VERMEG</h3><p class="meta">June 2026 – August 2026</p></header>
+      <div>
+        <p>DocuMind is an AI-assisted documentation platform. It keeps an enterprise HTML user guide of 8,200+ files in sync with business change requests.</p>
+        <ul>
+          <li>Co-developed the deterministic matching and merge pipeline in Python.</li>
+          <li>Shipped PDF and ZIP export: per-module PDFs with cross-reference anchors, and packaging of the full guide.</li>
+          <li>Shipped an in-app guide panel in JavaScript that preserves WYSIWYG formatting.</li>
+          <li>Independently found and fixed two production bugs: PDF pages out of order with the table of contents, and PDF export failing on old records.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job" id="studi" tabindex="-1">
+      <header><h3>IT &amp; Systems Intern, STUDI International</h3><p class="meta">June 2025 – July 2025</p></header>
+      <div>
+        <p>Deployed production network infrastructure and virtual machines behind a pfSense DMZ firewall.</p>
+        <ul>
+          <li>Configured VLANs, DHCP and DNS.</li>
+          <li>Set up Active Directory for 50+ users on Windows Server 2019.</li>
+          <li>Deployed virtual machines on VMware ESXi and Hyper-V.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="stage left skills" id="skills" data-scene="network" aria-labelledby="skills-title">
+    <div class="stage-window" aria-hidden="true"></div>
+    <div class="panel">
+      <h2 id="skills-title">Skills</h2>
+      <p>Open a group to bring its technologies to the front of the network.</p>
+      <div class="groups">
+          <details name="skills" data-cluster="0" open><summary>Machine learning and AI</summary>
+            <ul class="tags"><li>PyTorch</li><li>TensorFlow</li><li>Keras</li><li>Scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>CNNs</li><li>SVM</li><li>OpenCV</li><li>NLP</li></ul>
+            <p class="used">Used in <a href="#audio">Audio deepfake detection</a>, <a href="#steg">STEG</a>, <a href="#pharmasmart">PharmaSmart</a>, <a href="#patient">Patient recognition</a></p></details>
+          <details name="skills" data-cluster="1"><summary>Audio and evaluation</summary>
+            <ul class="tags"><li>Audio Deepfake Detection</li><li>Log-Mel</li><li>MFCC</li><li>EER</li><li>ROC-AUC</li><li>Model Calibration</li><li>Cross-Dataset Evaluation</li></ul>
+            <p class="used">Used in <a href="#audio">Audio deepfake detection</a>, <a href="#steg">STEG</a></p></details>
+          <details name="skills" data-cluster="2"><summary>Cybersecurity</summary>
+            <ul class="tags"><li>Network Security</li><li>pfSense Firewall</li><li>DMZ</li><li>VLAN Segmentation</li><li>Active Directory</li><li>Fraud &amp; Spoofing Detection</li></ul>
+            <p class="used">Used in <a href="#studi">STUDI International</a>, <a href="#audio">Audio deepfake detection</a>, <a href="#steg">STEG</a></p></details>
+          <details name="skills" data-cluster="3"><summary>MLOps and tools</summary>
+            <ul class="tags"><li>Weights &amp; Biases</li><li>Google Colab</li><li>pytest</li><li>Git</li><li>GitHub</li><li>GitHub Actions (CI/CD)</li><li>Linux</li><li>AWS (S3, Lambda)</li></ul>
+            <p class="used">Used in <a href="#audio">Audio deepfake detection</a>, <a href="#pharmasmart">PharmaSmart</a></p></details>
+          <details name="skills" data-cluster="4"><summary>Data and backend</summary>
+            <ul class="tags"><li>Python</li><li>Pandas</li><li>NumPy</li><li>SQL</li><li>MySQL</li><li>ETL Pipelines</li><li>Flask</li><li>REST APIs</li><li>Java</li><li>Spring Boot</li><li>JavaScript</li><li>PHP</li><li>C</li></ul>
+            <p class="used">Used in <a href="#vermeg">VERMEG</a>, <a href="#steg">STEG</a>, <a href="#pharmasmart">PharmaSmart</a>, <a href="#patient">Patient recognition</a></p></details>
+      </div>
+      <p class="langs">I speak Arabic (native), English and French (fluent) and basic Italian.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="education" data-scene="calm" aria-labelledby="edu-title" tabindex="-1">
+    <h2 id="edu-title">Education and certifications</h2>
+    <article class="job">
+      <header><h3>Bachelor’s Degree in Software Engineering</h3><p class="meta">MUST University<br>September 2024 – June 2027 (expected)</p></header>
+      <div>
+        <p>Top of class, GPA 3.82/4.00. Coursework is completed in January 2027 and the final-year project (PFE) is defended in June 2027.</p>
+        <p>Coursework: Machine Learning, AI, Computer Vision, Computer &amp; Network Security, Cloud Computing (AWS).</p>
+      </div>
+    </article>
+    <article class="job" id="certifications" tabindex="-1">
+      <header><h3>Certifications</h3></header>
+      <div>
+        <div class="cert-main">
+          <h4>IBM AI Engineering Professional Certificate</h4>
+          <p>IBM/Coursera. In progress, 6 of 13 courses completed.</p>
+          <div class="courses" role="img" aria-label="6 of 13 courses completed"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p>So far: Machine Learning with Python, Deep Learning with Keras, TensorFlow and PyTorch, and the Advanced Deep Learning Specialist badge.</p>
+        </div>
+        <ul class="certs">
+          <li><strong>Deep Learning Foundations</strong><span>NVIDIA, 2026</span></li>
+          <li><strong>AWS Machine Learning Foundations</strong><span>AWS, 2026</span></li>
+          <li><strong>Computer Vision</strong><span>IBM/Coursera, 2025</span></li>
+          <li><strong>Google IT Support Professional Certificate</strong><span>Google/Coursera, 2025</span></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="contact" id="contact" data-scene="sphere" aria-labelledby="contact-title">
+    <div class="hero-text">
+      <h2 id="contact-title">Let’s talk about your team</h2>
+      <p class="lede">I’m looking for a PFE internship or a junior AI/ML Engineer role, starting from mid-January 2027. I’m based in Tunisia.</p>
+      <p class="email"><a href="mailto:donia.mabrouk@outlook.com">donia.mabrouk@outlook.com</a>
+        <button class="icon-btn js-only" id="copy" type="button" aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copy-note" role="status"></span></p>
+      <div class="actions">
+        <a class="btn" href="assets/cv.pdf" download="Donia_Mabrouk_CV.pdf">Download my CV <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        <a class="btn ghost" href="assets/cv.pdf" target="_blank" rel="noopener">Read it in the browser <svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg></a>
+        <a class="text-link" href="https://github.com/Doniaa00" target="_blank" rel="noopener">GitHub</a>
+        <a class="text-link" href="https://www.linkedin.com/in/donia-mabrouk-19030932a/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <form id="compose" class="js-only" novalidate>
+        <h3>Write to me</h3>
+        <div class="two">
+          <p><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name"><span class="err" id="e-name"></span></p>
+          <p><label for="c-org">Company (optional)</label><input id="c-org" name="company" autocomplete="organization" maxlength="120"></p>
+        </div>
+        <p><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="4" maxlength="1500" required aria-describedby="e-msg"></textarea><span class="err" id="e-msg"></span></p>
+        <button class="btn ghost" type="submit">Open as an email draft <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></button>
+        <p id="compose-note" class="fine" role="status">This opens your email app with the message filled in. You press send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot"><p>Neural Frontier: intelligence meets security. Designed for Donia Mabrouk, 2026.</p><a href="#home">Back to top</a></footer>
+
+  <dialog id="audio-detail" aria-labelledby="audio-dt">
+    <div class="dialog-body">
+      <button class="close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h2 id="audio-dt">Audio deepfake (voice-spoofing) detection</h2>
+      <p class="meta">Team lead of four people. September 2026 to present</p>
+      <h3>The problem</h3><p>Synthetic voices can be used for fraud. The system classifies a recording as authentic, synthetic or uncertain, with a confidence score and a risk level.</p>
+      <h3>Models</h3><p>A CNN designed and trained on log-Mel spectrograms (FoR dataset), compared against an MFCC + SVM baseline.</p>
+      <h3>Evaluation</h3><p>A one-time frozen evaluation on DEEP-VOICE, a voice-conversion dataset the model has not seen, was preregistered so the test cannot be tuned against.</p>
+      <h3>Risk policy</h3><p>Scores are Platt-calibrated. An abstention band flags about 10% of borderline validation clips as uncertain instead of forcing an answer.</p>
+      <h3>Reproducibility</h3><ul><li>Signed experimental protocol</li><li>Test-split guards in code</li><li>Hash-verified feature caches</li><li>75 logged design decisions</li><li>1,900+ pytest tests in CI, with Weights &amp; Biases tracking</li></ul>
+      <h3>Still in progress</h3><p>Version 2, using CRNN and AASIST models with augmentation.</p>
+      <a class="btn ghost" href="https://github.com/kahlanzzi/voice-spoofing-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="steg-detail" aria-labelledby="steg-dt">
+    <div class="dialog-body">
+      <button class="close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h2 id="steg-dt">STEG customer fraud detection</h2>
+      <p class="meta">2026</p>
+      <h3>The data</h3><p>135,000+ real utility clients (STEG, via Kaggle), with client-level features derived from raw invoice history and designed to avoid leakage.</p>
+      <h3>Benchmark</h3><ul><li>Logistic Regression</li><li>Decision Tree</li><li>Random Forest</li><li>LightGBM, tuned to ROC-AUC 0.86 on a locked test set</li></ul>
+      <h3>Class imbalance</h3><p>The analysis exposed an accuracy trap: 91% accuracy looks strong until you compare it with the 94% a naive baseline reaches.</p>
+      <h3>Delivery</h3><p>Deployed as a live Streamlit dashboard.</p>
+      <a class="btn ghost" href="https://github.com/Doniaa00/steg-fraud-detection" target="_blank" rel="noopener">View code on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="pharmasmart-detail" aria-labelledby="pharmasmart-dt">
+    <div class="dialog-body">
+      <button class="close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h2 id="pharmasmart-dt">PharmaSmart</h2>
+      <p class="meta">AI pharmacy stock management. 2026</p>
+      <h3>Models</h3><p>Demand forecasting and expiry-risk prediction in TensorFlow, with 80%+ forecast accuracy.</p>
+      <h3>Serving</h3><p>A Flask REST API backed by MySQL.</p>
+      <h3>Retraining</h3><p>CI/CD retraining with GitHub Actions.</p>
+      
+    </div>
+  </dialog>
+  <dialog id="patient-detail" aria-labelledby="patient-dt">
+    <div class="dialog-body">
+      <button class="close" type="button" data-close aria-label="Close project details"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h2 id="patient-dt">Patient recognition and secure data system</h2>
+      <p class="meta">2025</p>
+      <h3>Recognition</h3><p>Real-time facial recognition built with OpenCV.</p>
+      <h3>Result</h3><p>Record retrieval time cut by 70%, from 15 seconds to 4.5 seconds.</p>
+      <h3>Security</h3><p>An encrypted MySQL database with role-based access, behind a Flask API.</p>
+      
+    </div>
+  </dialog>
+</body>
+</html>
