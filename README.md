@@ -19,7 +19,7 @@ Then open http://localhost:8000.
 | To change | Edit | Then |
 | --- | --- | --- |
 | Text, links, projects | `index.html` | reload |
-| Colours, type, layout | `css/site.css` (tokens at the top) | `npm run stamp`, reload |
+| Colours, type, layout | `css/site.css` (base tokens at the top, current look in the last part) | `npm run stamp`, reload |
 | Credly profile and badges | `data/credly.js` | `npm run stamp`, reload |
 | CV | replace `assets/cv.pdf` and update the text in `index.html` | reload |
 | Behaviour or 3D | `src/` | `npm install` once, then `npm run build` |
@@ -44,14 +44,14 @@ src/site.js           Navigation, theme, audio lab, dialogs, Credly, form, scrol
 src/cards.js          Model card, project cards, skill filter
 src/scenes.js         3D renderer shared by every view, adaptive quality
 src/lattice.js        Hero network
-src/formations.js     Bar layouts for projects and skills, built square to the page grid
+src/formations.js     Bar layouts for the project scenes, built square to the page grid
 src/project-data.js   Real figures behind the STEG and RAG scenes, with their source
 src/lighting.js       Light and dark studio lighting
 src/spectrogram.js    Generated speech-like signal
 src/wave.js           2D waveform
 src/skills.js         Skill groups used by the bar layouts
 js/                   Built bundles
-assets/               CV, portrait, fonts, still images
+assets/               CV, portrait and its cutout, fonts, still images
 tools/                Screenshot and still-image scripts
 donia.html            Redirect kept for old links
 ```
@@ -61,7 +61,8 @@ Libraries: Three.js, GSAP ScrollTrigger, Lenis, Lucide icons. Fonts: Newsreader 
 ## Design rules
 
 - Twelve columns. Project text sits in columns 1 to 5, its scene in 6 to 12, three facts below.
-- Six type sizes, `--t1` to `--t6`, defined at the top of `css/site.css`.
+- Headlines are large and sans, with one phrase in serif italic. Type sizes are `--t1` to `--t6` in `css/site.css`.
+- Each skill tile names the project or job where the skill was used. Leave it empty rather than guess.
 - 3D scenes face the page squarely, and their front edge spans the full frame so labels underneath line up. Each one shows something about its project, and the caption says what is real and what is illustrative.
 
 ## How it degrades
