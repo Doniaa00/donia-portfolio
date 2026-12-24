@@ -114,7 +114,7 @@ const FRAG = /* glsl */ `
 // the scene (at depth `front`) spans exactly the full width of its frame, so labels underneath line up.
 // y lifts the scene in world units; tilt looks down from above.
 const VIEWS = {
-  hero: { scale: 0.68, tilt: 0.16, spin: 0.1 },
+  hero: { scale: 0.7, tilt: 0.16, spin: 0.1 },
   terrain: { front: 0.85, tilt: 0.6, y: -0.2, thick: 0.0172, floor: 0.26, dark: true },
   meters: { front: 0.75, tilt: 0.62, y: -0.13, thick: 0.0168 },
   papers: { front: 0.09, tilt: 0.24, y: -0.76, thick: 0.05, solid: true },
@@ -173,7 +173,7 @@ function start(elements, opts = {}) {
   const bars = new Mesh(geo, new ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: FRAG }));
   bars.frustumCulled = false; barGroup.add(bars); barScene.add(barGroup);
   const lattice = buildLattice(U, { small });
-  const latScene = new Scene(); latScene.add(lattice.group);
+  const latScene = new Scene(); latScene.add(lattice.group); lattice.core.visible = false;
 
   const S = { time: 0, dark: opts.dark ? 1 : 0, darkTo: opts.dark ? 1 : 0, mix: new Vector4(1, 0, 0, 0), fraud: 1, focus: 0, mic: null, on: true, manual: false };
 

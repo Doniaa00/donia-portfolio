@@ -2,7 +2,7 @@
 
 ![Portfolio preview](assets/social-preview.jpg)
 
-A light-first 3D portfolio with a navy dark theme. The design direction is "Soft AI Elegance". Profile, experience, education and skills come from `assets/cv.pdf`; project facts come from the project repositories.
+A light-first 3D portfolio with a navy dark theme. The first screen puts the portrait inside a 3D network; projects slide as cards, and a "model card" turns over. Profile, experience, education and skills come from `assets/cv.pdf`; project facts come from the project repositories.
 
 ## Run it
 
@@ -23,7 +23,7 @@ Then open http://localhost:8000.
 | Credly profile and badges | `data/credly.js` | `npm run stamp`, reload |
 | CV | replace `assets/cv.pdf` and update the text in `index.html` | reload |
 | Behaviour or 3D | `src/` | `npm install` once, then `npm run build` |
-| Number of nodes in the 3D skill strip | `src/skills.js` | `npm run build` |
+| Skills and where each was used | `index.html`, list `tiles` | reload |
 | Figures behind the 3D charts | `src/project-data.js` | `npm run build` |
 
 `npm run stamp` gives the files a new address, so visitors never see a new page with an old stylesheet. `npm run build` does it too.
@@ -41,14 +41,15 @@ index.html            All content, readable without JavaScript
 css/site.css          Theme tokens and layout
 data/credly.js        Public Credly data
 src/site.js           Navigation, theme, audio lab, dialogs, Credly, form, scroll motion
+src/cards.js          Model card, project cards, skill filter
 src/scenes.js         3D renderer shared by every view, adaptive quality
-src/lattice.js        Hero object
+src/lattice.js        Hero network
 src/formations.js     Bar layouts for projects and skills, built square to the page grid
 src/project-data.js   Real figures behind the STEG and RAG scenes, with their source
 src/lighting.js       Light and dark studio lighting
 src/spectrogram.js    Generated speech-like signal
 src/wave.js           2D waveform
-src/skills.js         Skill groups from the CV
+src/skills.js         Skill groups used by the bar layouts
 js/                   Built bundles
 assets/               CV, portrait, fonts, still images
 tools/                Screenshot and still-image scripts

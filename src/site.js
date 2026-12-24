@@ -2,8 +2,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initWave } from './wave.js';
+import { initCards } from './cards.js';
 
 gsap.registerPlugin(ScrollTrigger);
+initCards();
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
@@ -142,7 +144,6 @@ $$('[data-question]').forEach((b) => b.addEventListener('click', () => {
   stage?.setQuestion(+b.dataset.question);
   $('#rag-answer').textContent = b.dataset.answer;
 }));
-$$('[data-cluster]').forEach((b) => b.addEventListener('click', () => { press('[data-cluster]', b); stage?.setFocus(+b.dataset.cluster); }));
 
 /* Project details */
 const dialogs = $$('dialog');
@@ -238,7 +239,7 @@ form.addEventListener('input', (e) => {
 });
 
 /* 3D, loaded after the page is readable. Still images take over without WebGL. */
-const STILL_CHOICE = { terrain: 'clip', meters: 'fraud', papers: 'question', skills: 'cluster' };
+const STILL_CHOICE = { terrain: 'clip', meters: 'fraud', papers: 'question' };
 function setStills() {
   const theme = root.dataset.theme;
   $$('.view').forEach((v) => {
@@ -255,7 +256,7 @@ function fallback() {
   root.classList.add('no-3d');
   mic.hidden = true;
   setStills();
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-clip],[data-fraud],[data-question],[data-cluster]')) setStills(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-clip],[data-fraud],[data-question]')) setStills(); });
 }
 function hasWebGL() {
   if (params.has('no3d')) return false;
